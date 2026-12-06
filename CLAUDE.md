@@ -50,4 +50,3 @@ Before considering a change done, run `pnpm typecheck && pnpm generate && pnpm v
 - `.github/workflows/pages.yml` deploys on every push to `main` (or a manual run) using GitHub's official Pages actions (`upload-pages-artifact` → `deploy-pages`). It reuses `build-and-validate.yml`, which runs typecheck, generate and validate.
 - PRs run the same checks via `ci.yml`.
 - The repo's Pages source is "GitHub Actions"; there is no `gh-pages` branch deploy. The custom domain (`broox.dev`) is set in the repo's Pages settings. `public/CNAME` is kept as a record of it but is not what configures the domain.
-- Dependabot (`.github/dependabot.yml`) opens weekly grouped PRs for npm packages and GitHub Actions.
