@@ -14,13 +14,15 @@ This app is designed to be generated and deployed as a static website and is cur
 
 ## Setup
 
-1. Install [nvm](https://github.com/nvm-sh/nvm) and [pnpm](https://pnpm.io/installation)
-2. Install and use the Node.js version pinned in `.nvmrc`
-3. Install dependencies
+1. Install [nvm](https://github.com/nvm-sh/nvm)
+2. Install and use the Node.js version in `.nvmrc`
+3. Install the [pnpm](https://pnpm.io/installation) version in `engines.pnpm` of `package.json`
+4. Install dependencies
 
 ```bash
 nvm install
 nvm use
+npm install -g "pnpm@$(node -p 'require("./package.json").engines.pnpm')"
 pnpm install
 ```
 
