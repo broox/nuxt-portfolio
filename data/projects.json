@@ -18,7 +18,7 @@
         "title": "Advantage Group",
         "description": "The Advantage Group is an investment company based in Cedar Rapids Iowa.  They were a client for one of my employers and hired me to do their website.  This site was fairly simple but needed to be extremely clean, professional, and still be able to relay a large amount of information to the reader.\n\nThe site turned out just as planned and served as a great tool for The Advantage Group.",
         "featured": 0,
-        "updatedAt": "2001",
+        "updatedAt": "2001-08-15",
         "url": null,
         "job": "market-street",
         "tags": [
@@ -32,7 +32,7 @@
         "title": "Computing Services",
         "description": "While at Cornell, I worked for Computing Services - the department that managed all of Information Technology.  As part of my work-study I was hired to design a site for our department.  It was my first experience in coding websites with things other than straight HTML, CSS, and JavaScript.  I got to learn perl and the magic of including reusable .nav files for easy, DRY navigation manipulation.\n\nMy main duty was to fix old links, remove unwanted content, add new content, and update various items throughout.  Due to such a large amount of changes, I ended up recoding most of the site from scratch.  Everything except for the RESnet (student intranet) section of the website was my work.  At the time, if you saw a little stylized \"x\" in the footer the bottom of the page - I programmed it.",
         "featured": 0,
-        "updatedAt": "2001",
+        "updatedAt": "2001-08-09",
         "url": null,
         "job": "cornell-compserv",
         "tags": [
@@ -1839,5 +1839,65 @@
             "typescript"
         ],
         "versions": []
+    },
+    {
+        "slug": "broox-dev",
+        "title": "broox.dev",
+        "description": "This portfolio. Since 2001 I have kept a catalog of my work online, first on my personal site, <a href=\"/projects/derek-broox-com/\">derek.broox.com</a>, then at work.broox.com, then at broox.com/work, and now at broox.dev.\n\nThe design and the code changed with each version, but most of the content did not. Many of the project write-ups and thumbnails on this site were first written for the 2006 version. Each rebuild was a chance to practice what I was learning at the time, from table layouts to a database-backed PHP application to a statically generated Nuxt site.",
+        "featured": 0,
+        "updatedAt": "2026-12-06",
+        "url": "https://broox.dev",
+        "job": null,
+        "tags": [
+            "css",
+            "html",
+            "javascript",
+            "jquery",
+            "json",
+            "mysql",
+            "nuxt",
+            "php",
+            "prototype",
+            "scriptaculous",
+            "typescript",
+            "vue"
+        ],
+        "versions": [
+            {
+                "version": "v1",
+                "description": "My first portfolio was a single PHP page on my personal site, derek.broox.com. It listed my web design and database projects, starting with <a href=\"/projects/brooksfsw/\">BrooksFSW</a>, the Cornell College <a href=\"/projects/paac/\">PAAC</a> site, and <a href=\"/projects/computing-services/\">Computing Services</a>.",
+                "createdAt": "2001"
+            },
+            {
+                "version": "v2",
+                "description": "When my portfolio page got too big, I moved it to its own subdomain, work.broox.com, under the name Broox Productions. It was a table-based PHP site that split my freelance work into web, database, graphics, video, and photo sections, and loaded each section into an inline frame.\n\nIn November 2002 I removed the old portfolio page from derek.broox.com.",
+                "createdAt": "2002-09-22"
+            },
+            {
+                "version": "v3",
+                "description": "In 2006 I moved my portfolio to broox.com/work and dropped the Broox Productions name. It was a single PHP page that listed every project, newest first, with a thumbnail, a short write-up, its tags, and a link. The GIF thumbnails from this version are still the thumbnails on this site today.",
+                "createdAt": "2006-04-28"
+            },
+            {
+                "version": "v4",
+                "description": "Version 4 turned the page into a small PHP application backed by MySQL. Projects, versions, and tags each got their own table, and the site got the structure it still has: featured projects, all projects, project tags, and a resume. I used Prototype, Scriptaculous, and Lightbox to show full-size screenshots.",
+                "createdAt": "2009"
+            },
+            {
+                "version": "v5",
+                "description": "I rebuilt the front end in HTML5 with jQuery and Fancybox and gave it a new design. The PHP and MySQL back end stayed the same. This version stayed online, mostly unchanged, for almost ten years.",
+                "createdAt": "2013"
+            },
+            {
+                "version": "v6",
+                "description": "This is the first version that was not part of broox.com. I moved the data from MySQL to JSON and rebuilt the site in Vue with Nuxt. It is generated as a static site and hosted on GitHub Pages at broox.dev. I started on the Nuxt 3 release candidate and went back to Nuxt 2 a few days later to get it deployed.",
+                "createdAt": "2022-08-20"
+            },
+            {
+                "version": "v7",
+                "description": "This version modernizes the same stack instead of redesigning it. I moved the site to Nuxt 4 and TypeScript, typed the JSON data so that a bad entry fails the build, and added HTML validation to CI.",
+                "createdAt": "2025-11-01"
+            }
+        ]
     }
 ]
