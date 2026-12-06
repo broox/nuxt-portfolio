@@ -1,11 +1,11 @@
 <template>
   <a
-    v-if="imgPath"
-    :href="imgPath"
+    v-if="screenshot.image"
+    :href="screenshot.image"
     @click.prevent="showScreenshot"
   >
     <img
-      :src="thumbnailPath"
+      :src="screenshot.thumbnail"
       :alt="alt"
       loading="lazy"
     />
@@ -20,13 +20,13 @@ const props = defineProps<{
   version?: ProjectVersion
 }>()
 
-const { imgPath, thumbnailPath } = useProjectImage(props.project, props.version)
+const screenshot = computed(() => getProjectImage(props.project, props.version))
 
 const alt = computed(() => `Screenshot of ${props.project.title}`)
 
 const showScreenshot = () => {
-  if (imgPath.value) {
-    const instance = basicLightbox.create(`<img src="${imgPath.value}"/>`)
+  if (screenshot.value.image) {
+    const instance = basicLightbox.create(`<img src="${screenshot.value.image}"/>`)
     instance.show()
   }
 }

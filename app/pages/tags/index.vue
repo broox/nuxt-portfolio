@@ -21,39 +21,28 @@
   </div>
 </template>
 
-<script setup>
-import { useStore } from '~/store'
+<script setup lang="ts">
+const tags = getTags()
 
-const store = useStore()
-const featuredTags = store.featuredTags
-const otherTags = store.tags.filter(tag => !tag.featured)
 const minFontSize = 1
 const maxFontSize = 2
 
-const allTags = [...featuredTags, ...otherTags]
-allTags.forEach((tag) => {
-  const projectCount = store.getProjectsTagged(tag.slug).length
-  tag.projectCount = projectCount
+const projectCounts = tags.map(tag => getProjectsTagged(tag.slug).length)
+const meanCount = projectCounts.reduce((sum, count) => sum + count, 0) / projectCounts.length
+
+const tagsWithMetadata: TagWithMetadata[] = tags.map((tag, i) => {
+  const projectCount = projectCounts[i] ?? 0
+  const scaled = projectCount / (meanCount * 2) * maxFontSize
+  const fontSize = Number(Math.min(maxFontSize, Math.max(minFontSize, scaled)).toFixed(2))
+  return { ...tag, projectCount, fontSize }
 })
 
-const projectCounts = allTags.map(tag => tag.projectCount)
-const meanCount = projectCounts.reduce((a, b) => a + b, 0) / projectCounts.length
+const featuredTags = tagsWithMetadata.filter(tag => tag.featured)
+const otherTags = tagsWithMetadata.filter(tag => !tag.featured)
 
-allTags.forEach((tag) => {
-  let fontSize = (tag.projectCount / (meanCount * 2) * maxFontSize).toFixed(2)
-  if (fontSize < minFontSize) {
-    fontSize = minFontSize
-  }
-  if (fontSize > maxFontSize) {
-    fontSize = maxFontSize
-  }
-  tag.fontSize = fontSize
-})
-
-const title = 'Derek Brooks\'s Portfolio Tags'
 usePageMeta({
-  title,
-  description: 'Skills, tools, and technologies that I\'ve used over the years.'
+  title: "Derek Brooks's Portfolio Tags",
+  description: "Skills, tools, and technologies that I've used over the years."
 })
 </script>
 

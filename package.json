@@ -22,8 +22,6 @@
     "vue-tsc": "^3.4.0"
   },
   "dependencies": {
-    "@pinia/nuxt": "^1.0.3",
-    "basiclightbox": "^5.0.4",
-    "pinia": "^4.1.0"
+    "basiclightbox": "^5.0.4"
   }
 }

@@ -10,25 +10,14 @@
   </div>
 </template>
 
-<script setup>
-import { useStore } from '~/store'
+<script setup lang="ts">
+const projects = getProjects()
 
-const store = useStore()
-const projects = store.projects
+const oldestProjectYear = Math.min(...projects.map(project => new Date(project.updatedAt).getUTCFullYear()))
+const years = new Date().getFullYear() - oldestProjectYear
 
-const years = computed(() => {
-  const currentYear = new Date().getFullYear()
-  const oldestProjectYear = projects.reduce(function(previous, current) {
-    const previousProjectYear = new Date(previous.updatedAt).getUTCFullYear()
-    const currentProjectYear = new Date(current.updatedAt).getUTCFullYear()
-    return previousProjectYear < currentProjectYear ? previousProjectYear : currentProjectYear
-  })
-  return currentYear - oldestProjectYear
-})
-
-const title = 'Derek Brooks\'s Portfolio Projects'
 usePageMeta({
-  title,
-  description: `This is a rough list of ${projects.length} projects that I've worked on over the past ${years.value} years.`
+  title: "Derek Brooks's Portfolio Projects",
+  description: `This is a rough list of ${projects.length} projects that I've worked on over the past ${years} years.`
 })
 </script>

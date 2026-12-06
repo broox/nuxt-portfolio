@@ -18,15 +18,11 @@
 </template>
 
 <script setup lang="ts">
-import { useStore } from '~/store'
-
 const props = defineProps<{
   job: Job
 }>()
 
-const store = useStore()
-
-const projects = computed(() => store.getProjectsForJob(props.job.slug).reverse())
+const projects = computed(() => getProjectsForJob(props.job.slug).toReversed())
 </script>
 
 <style scoped>

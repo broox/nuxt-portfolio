@@ -51,14 +51,10 @@
   </div>
 </template>
 
-<script setup>
-import { useStore } from '~/store'
+<script setup lang="ts">
+const jobs = getJobs()
 
-const store = useStore()
-const jobs = store.jobs
-
-const title = 'Derek Brooks\'s Resume'
-usePageMeta({ title })
+usePageMeta({ title: "Derek Brooks's Resume" })
 </script>
 
 

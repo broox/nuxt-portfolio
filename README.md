@@ -8,7 +8,6 @@ This app is designed to be generated and deployed as a static website and is cur
 
 - **Nuxt** - Vue.js framework for server-side rendering and static site generation
 - **Vue** - Progressive JavaScript framework with Composition API
-- **Pinia** - State management
 - **TypeScript** - Type-safe configuration and plugins
 - **Vite** - Fast build tool and dev server
 

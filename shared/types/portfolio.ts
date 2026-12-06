@@ -1,10 +1,10 @@
-interface ProjectVersion {
+export interface ProjectVersion {
   version: string
   description: string
   createdAt: string
 }
 
-interface Project {
+export interface Project {
   slug: string
   title: string
   description: string
@@ -16,7 +16,7 @@ interface Project {
   versions: ProjectVersion[]
 }
 
-interface Job {
+export interface Job {
   slug: string
   position: string
   company: string
@@ -25,20 +25,14 @@ interface Job {
   tasks: string[]
 }
 
-interface Tag {
+export interface Tag {
   slug: string
   name: string
-  description: string
+  description: string | null
   featured?: boolean
 }
 
-interface TagWithMetadata extends Tag {
+export interface TagWithMetadata extends Tag {
   projectCount: number
   fontSize: number
-}
-
-interface StoreState {
-  jobs: Job[]
-  projects: Project[]
-  tags: Tag[]
 }
