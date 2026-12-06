@@ -1,15 +1,15 @@
 <template>
-  <dialog ref="dialog" @click="dialog?.close()" @close="lightbox = null">
-    <img v-if="lightbox" :src="lightbox.src" :alt="lightbox.alt">
+  <dialog ref="element" @click="close" @cancel.prevent="close">
+    <img v-if="image" :src="image.src" :alt="image.alt">
   </dialog>
 </template>
 
 <script setup lang="ts">
-const lightbox = useLightbox()
-const dialog = useTemplateRef('dialog')
+const { image, dialog, close } = useLightbox()
+const element = useTemplateRef<HTMLDialogElement>('element')
 
-watch(lightbox, value => {
-  if (value) dialog.value?.showModal()
+watchEffect(() => {
+  dialog.value = element.value
 })
 </script>
 
@@ -21,6 +21,7 @@ dialog {
   margin: auto;
   max-height: 90vh;
   max-width: 90vw;
+  outline: none;
   padding: 0;
 }
 
@@ -32,5 +33,15 @@ img {
   display: block;
   max-height: 90vh;
   max-width: 90vw;
+  view-transition-name: lightbox;
+}
+</style>
+
+<style>
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 300ms;
+  animation-timing-function: ease-in-out;
 }
 </style>

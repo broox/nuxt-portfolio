@@ -17,8 +17,9 @@ const screenshot = computed(() => getProjectImage(props.project, props.version))
 const fullSize = computed(() => screenshot.value && img(screenshot.value, { format: 'avif' }))
 const alt = computed(() => `Screenshot of ${props.project.title}`)
 
-const open = () => {
-  if (fullSize.value) lightbox.value = { src: fullSize.value, alt: alt.value }
+const open = (event: MouseEvent) => {
+  const thumbnail = (event.currentTarget as HTMLElement).querySelector('img')
+  if (fullSize.value && thumbnail) lightbox.open(fullSize.value, alt.value, thumbnail)
 }
 </script>
 
