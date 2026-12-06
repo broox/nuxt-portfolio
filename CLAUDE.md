@@ -17,6 +17,7 @@ pnpm preview    # serve .output/public
 
 ## Code style
 
+- Put stateless helpers in `app/utils/` as plain functions. Use `app/composables/` and the `use` prefix only for functions that use Vue reactivity, lifecycle, or other composables.
 - Keep code and config DRY. Do not repeat values, configuration, or versions. Refer to the single source.
 - Declare versions with current conventions (`.nvmrc`, `engines`). Do not hard-code versions in workflows or docs.
 - Do not write comments that restate the code. Write a comment only for a reason or a constraint that the code does not show.
@@ -25,8 +26,8 @@ pnpm preview    # serve .output/public
 ## How the site works
 
 - **App code is in `app/`.** `~` resolves to `app/`; use `~~` for the project root (for example `~~/data/projects.json`).
-- **Content is JSON, not a CMS.** All portfolio content lives in `data/projects.json`, `data/jobs.json`, and `data/tags.json`. Their types are in `shared/types/portfolio.ts` (auto-imported). `usePortfolio()` checks the JSON against them with `satisfies`, so a data/type mismatch fails `pnpm typecheck`.
-- **`usePortfolio()` (`app/composables/usePortfolio.ts`) serves the data.** It reverses `projects.json`, so **append new projects to the END of the array** and they display first. The data is read-only; derive values instead of changing it.
+- **Content is JSON, not a CMS.** All portfolio content lives in `data/projects.json`, `data/jobs.json`, and `data/tags.json`. Their types are in `shared/types/portfolio.ts` (auto-imported). `app/utils/portfolio.ts` checks the JSON against them with `satisfies`, so a data/type mismatch fails `pnpm typecheck`.
+- **`app/utils/portfolio.ts` serves the data** through auto-imported functions (`getProjects()`, `getProject(slug)`, `getTag(slug)`, …). It reverses `projects.json`, so **append new projects to the END of the array** and they display first. The data is read-only; derive values instead of changing it.
 - **Projects and tags are linked by slug.** `project.tags` holds tag slugs, and `project.job` holds a job slug (or `null`). A tag slug that doesn't exist in `tags.json` is silently dropped from the page.
 - **Descriptions are HTML strings** rendered with `v-html`. Keep markup valid, because `pnpm validate` will fail on broken HTML.
 - **Pages:** `/`, `/projects/`, `/projects/[slug]/`, `/tags/`, `/tags/[slug]/`, `/resume/`.
@@ -38,7 +39,7 @@ pnpm preview    # serve .output/public
 - **File names follow a convention:**
   - Full screenshot: `public/images/{slug}.png`, or `public/images/{slug}-{version}.png` for a project version.
   - Thumbnail: `public/images/thumb/{slug}.gif`, or `{slug}-{version}.gif`.
-- `app/composables/useProjectImage.ts` renders only images listed in `#build/image-manifest` (built from `public/images` by `modules/image-manifest.ts`). A missing or misnamed image does not cause an error; it does not render.
+- `getProjectImage()` (`app/utils/projectImage.ts`) returns only images listed in `#build/image-manifest` (built from `public/images` by `modules/image-manifest.ts`). A missing or misnamed image does not cause an error; it does not render.
 - **Do not import or glob images from `public/`.** Vite then copies them into `_nuxt/`.
 
 ## Routing and URLs

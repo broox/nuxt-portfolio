@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-const { projects } = usePortfolio()
+const projects = getProjects()
 
 const oldestProjectYear = Math.min(...projects.map(project => new Date(project.updatedAt).getUTCFullYear()))
 const years = new Date().getFullYear() - oldestProjectYear

@@ -52,7 +52,7 @@
 </template>
 
 <script setup lang="ts">
-const { jobs } = usePortfolio()
+const jobs = getJobs()
 
 usePageMeta({ title: "Derek Brooks's Resume" })
 </script>

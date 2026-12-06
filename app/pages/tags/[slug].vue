@@ -13,7 +13,6 @@
 
 <script setup lang="ts">
 const route = useRoute()
-const { getTag, getProjectsTagged } = usePortfolio()
 
 const slug = String(route.params.slug)
 const tag = getTag(slug)

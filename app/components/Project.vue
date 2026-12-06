@@ -38,8 +38,6 @@ const props = defineProps<{
   project: Project
 }>()
 
-const { getTag } = usePortfolio()
-
 const displayTime = computed(() => formatDisplayDate(props.project.updatedAt))
 
 const latestVersion = computed(() => props.project.versions.at(-1))

@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-const { featuredProjects } = usePortfolio()
+const featuredProjects = getFeaturedProjects()
 
 usePageMeta({
   title: "Derek Brooks's Portfolio",

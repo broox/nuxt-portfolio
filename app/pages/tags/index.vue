@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-const { tags, getProjectsTagged } = usePortfolio()
+const tags = getTags()
 
 const minFontSize = 1
 const maxFontSize = 2

@@ -22,8 +22,6 @@ const props = defineProps<{
   job: Job
 }>()
 
-const { getProjectsForJob } = usePortfolio()
-
 const projects = computed(() => getProjectsForJob(props.job.slug).toReversed())
 </script>
 
