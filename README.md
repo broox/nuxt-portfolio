@@ -14,14 +14,24 @@ This app is designed to be generated and deployed as a static website and is cur
 
 ## Setup
 
-1. Install nvm (Node Version Manager)
-2. Install and use the LTS version of Node.js
+1. Install [nvm](https://github.com/nvm-sh/nvm) and [pnpm](https://pnpm.io/installation)
+2. Install and use the Node.js version pinned in `.nvmrc`
 3. Install dependencies
 
 ```bash
-nvm install --lts
-nvm use --lts
+nvm install
+nvm use
 pnpm install
+```
+
+## Checks
+
+These are the same checks CI runs on every pull request:
+
+```bash
+pnpm typecheck   # TypeScript type checking
+pnpm generate    # generate the static site into .output/public
+pnpm validate    # W3C HTML validation of the generated site (requires Java)
 ```
 
 ## Development Server

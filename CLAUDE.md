@@ -1,117 +1,49 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Derek Brooks's portfolio (https://broox.dev): a Nuxt app generated as a static site and deployed to GitHub Pages.
 
-## Project Overview
+> **Modernization in progress.** Work is tracked in GitHub issues #6–#12 (one per phase). When a phase changes anything described here (structure, versions, commands, conventions), update this file in the same PR.
 
-This is Derek Brooks' portfolio website - a Nuxt 3 application showcasing software projects built over the years. The site is generated as a static website and deployed to GitHub Pages at [broox.dev](https://broox.dev/).
+## Commands
 
-**Tech Stack:** Nuxt 3, Vue 3 (Composition API), Pinia (state management), TypeScript, Vite
+Use `pnpm` only (version pinned by `packageManager` in `package.json`). Node version is in `.nvmrc`; run `nvm use` first.
 
-## Development Commands
-
-### Setup
 ```bash
-# Install dependencies (use pnpm, not npm/yarn)
 pnpm install
+pnpm dev          # http://localhost:3000
+pnpm typecheck    # nuxt typecheck (vue-tsc)
+pnpm generate     # static site → .output/public
+pnpm validate     # W3C HTML validation of .output/public (needs Java; run after generate)
+pnpm preview      # serve the generated site
 ```
 
-### Development
-```bash
-# Start dev server on http://localhost:3000
-pnpm run dev
-```
+Before considering a change done, run `pnpm typecheck && pnpm generate && pnpm validate`. That is exactly what CI runs. There is no linter or test suite yet.
 
-### Build & Deploy
-```bash
-# Build for production
-pnpm run build
+## How the site works
 
-# Generate static site (outputs to .output/public)
-pnpm run generate
+- **Content is JSON, not a CMS.** All portfolio content lives in `data/projects.json`, `data/jobs.json`, and `data/tags.json`. Shapes are defined in `types.d.ts` (global ambient types).
+- **The Pinia store (`store/index.ts`) serves the data**: it reverses `projects.json`, so **append new projects to the END of the array** and they display first. Getters: `featuredProjects`, `featuredTags`, `getProject`, `getProjectsForJob`, `getProjectsTagged`, `getTag`.
+- **Projects and tags are linked by slug.** `project.tags` holds tag slugs, and `project.job` holds a job slug (or `null`). A tag slug that doesn't exist in `tags.json` is silently dropped from the page.
+- **Descriptions are HTML strings** rendered with `v-html`. Keep markup valid, because `pnpm validate` will fail on broken HTML.
+- **Pages:** `/`, `/projects/`, `/projects/[slug]/`, `/tags/`, `/tags/[slug]/`, `/resume/`.
+- **SEO meta:** use the `usePageMeta({ title, description, image })` composable in each page. It sets OG tags and a canonical URL.
+- **Dates:** `$getDisplayDate()` (from `plugins/dates.ts`) formats `YYYY-MM-DD` as "Month YYYY" and a bare `YYYY` as the year.
 
-# Preview the static build locally
-pnpm run preview
+## Images
 
-# Type check TypeScript code
-pnpm run typecheck
+- **File names follow a convention**, and `composables/useProjectImage.ts` only renders images that exist. Which files exist comes from `#build/image-manifest`, a list that `modules/image-manifest.ts` builds from `public/images` at build time.
+- **Don't import or glob images from `public/`.** `import.meta.glob` makes Vite copy every match into `_nuxt/`, which duplicates the whole image library in the deploy.
+  - Full screenshot: `public/images/{slug}.png`, or `public/images/{slug}-{version}.png` for a project version.
+  - Thumbnail: `public/images/thumb/{slug}.gif`, or `{slug}-{version}.gif`.
+- A missing image is not an error. The thumbnail simply won't render, so double-check file names.
 
-# Validate HTML markup
-pnpm run validate
-```
+## Routing and URLs
 
-## Architecture
+- **All URLs end with a trailing slash.** `NuxtLink` appends it via `experimental.defaults.nuxtLink.trailingSlash: 'append'`, and canonical URLs always include it. Write hard-coded links with the trailing slash too (e.g. `/tags/${slug}/`).
+- The static site is prerendered by crawling from `/` (`nitro.prerender`). **A page that nothing links to won't be generated.**
 
-### Data-Driven Content Model
+## Deployment
 
-The application is **content-driven** using JSON files as the data source. All portfolio content lives in `/data/*.json`:
-
-- `data/projects.json` - Portfolio projects with metadata (slug, title, description, tags, images, dates, etc.)
-- `data/jobs.json` - Employment history
-- `data/tags.json` - Technology/skill tags
-
-**Important:** The store (`store/index.ts`) reverses the projects array to display in descending order. When adding new projects to `projects.json`, add them to the END of the array (they will be displayed first).
-
-### State Management (Pinia)
-
-Single store at `store/index.ts` provides:
-- `jobs`, `projects`, `tags` - Raw data from JSON files
-- `featuredProjects` - Getter filtering projects with `featured: true`
-- `getProject(slug)` - Find project by slug
-- `getProjectsForJob(slug)` - Filter projects by job
-- `getProjectsTagged(slug)` - Filter projects by tag
-- `getTag(slug)` - Find tag by slug
-
-### Routing & Pages
-
-Uses Nuxt 3 file-based routing with dynamic routes:
-
-- `pages/index.vue` - Homepage with featured projects
-- `pages/resume.vue` - Resume/CV page
-- `pages/projects/index.vue` - All projects listing
-- `pages/projects/[slug].vue` - Individual project detail pages
-- `pages/tags/index.vue` - All tags listing
-- `pages/tags/[slug].vue` - Projects filtered by tag
-
-**Route Configuration:** All routes use trailing slashes (configured via `experimental.defaults.nuxtLink.trailingSlash: 'append'`). The router does not enforce trailing slashes because this is not supported in Nuxt 3, but all routes should have a canonical URL that specifies the trailing slash.
-
-### Plugins
-
-Two global plugins provide utility functions:
-
-- `plugins/dates.ts` - Provides `$getDisplayDate(dateString)` for formatting dates (handles both full dates and year-only strings)
-- `plugins/meta.ts` - Provides `$getMetaTags({ title, description, image })` for generating OpenGraph and meta tags
-
-### Static Site Generation
-
-Configured in `nuxt.config.ts` under `nitro.prerender`:
-- Starts at `/` and crawls all links
-- `failOnError: false` to continue on prerender errors
-- Images stored in `/public/images/` with thumbnails in `/public/images/thumb/`
-
-### Deployment
-
-GitHub Actions automatically deploys on push to `main` branch:
-
-1. **Build and Validate** (`.github/workflows/build-and-validate.yml`):
-   - Checks out code
-   - Sets up Node.js using version from `.nvmrc` (24.11.0)
-   - Installs pnpm and dependencies
-   - Runs TypeScript type checking (`pnpm typecheck`)
-   - Generates static site (`pnpm generate`)
-   - Validates HTML markup (`pnpm validate`)
-   - Uploads build artifact
-
-2. **Deploy** (`.github/workflows/pages.yml`):
-   - Downloads build artifact from previous job
-   - Deploys `.output/public` to GitHub Pages
-
-**Note:** Both CI and local development use Node 24.11.0+ (specified in `package.json` engines and `.nvmrc`).
-
-## Key Conventions
-
-- **Package Manager:** Use `pnpm` exclusively (version 9.15.0)
-- **Node Version:** 24.11.0+ (use `nvm use` to switch)
-- **Adding Projects:** Append to END of `data/projects.json` array (store reverses it)
-- **Images:** Store project images in `/public/images/` and thumbnails in `/public/images/thumb/`
-- **Slugs:** Used throughout for URL-friendly identifiers in projects, tags, and jobs
+- `.github/workflows/pages.yml` deploys on every push to `main`. It reuses `build-and-validate.yml`, which runs typecheck, generate and validate.
+- PRs run the same checks via `ci.yml`.
+- `public/CNAME` sets the custom domain, so don't remove it.
