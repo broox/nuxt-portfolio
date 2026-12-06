@@ -10,17 +10,13 @@ export default defineNuxtModule({
     const imagesDir = join(nuxt.options.rootDir, 'public/images')
     const filename = 'image-manifest.ts'
 
-    const list = (dir: string, ext: string) =>
-      readdirSync(dir).filter(file => file.endsWith(ext)).sort()
-
     addTemplate({
       filename,
       write: true,
-      getContents: () => [
-        `export const images = new Set<string>(${JSON.stringify(list(imagesDir, '.png'))})`,
-        `export const thumbnails = new Set<string>(${JSON.stringify(list(join(imagesDir, 'thumb'), '.gif'))})`,
-        '',
-      ].join('\n'),
+      getContents: () => {
+        const images = readdirSync(imagesDir).filter(file => file.endsWith('.png')).sort()
+        return `export const images = new Set<string>(${JSON.stringify(images)})\n`
+      },
     })
 
     nuxt.hook('builder:watch', async (_event, path) => {

@@ -3,12 +3,17 @@ const description = 'Professional tech lead, software engineer, and product arch
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  modules: ['@nuxt/image', '@nuxt/scripts', '@nuxtjs/robots', '@nuxtjs/sitemap'],
+
   components: true,
 
-  css: [
-    'basiclightbox/dist/basicLightbox.min.css',
-    '~/assets/css/main.css'
-  ],
+  css: ['~/assets/css/main.css'],
+
+  site: {
+    url: 'https://broox.dev',
+    name: title,
+    trailingSlash: true,
+  },
 
   app: {
     head: {
@@ -29,32 +34,21 @@ export default defineNuxtConfig({
         { name: 'twitter:card', content: 'summary' },
         { name: 'twitter:creator', content: '@broox' },
         { name: 'twitter:site', content: '@broox' },
-        { name: 'msapplication-TileColor', content:'#2563eb' },
         { name: 'theme-color', content: '#ffffff' },
       ],
       link: [
-        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
-        { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
-        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
-        { rel: 'mask-icon', href: '/safari-pinned-tab.svg', color: '#ffffff' },
+        { rel: 'icon', href: '/favicon.ico' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         { rel: 'manifest', href: '/site.webmanifest' },
-      ],
-      script: [
-        {
-          async: true,
-          src: 'https://www.googletagmanager.com/gtag/js?id=G-PCR2QT1MRT',
-        },
-        {
-          src: '/js/ga.js'
-        }
       ],
     }
   },
 
-  runtimeConfig: {
-    public: {
-      baseURL: process.env.BASE_URL || 'https://broox.dev',
-    }
+  scripts: {
+    registry: {
+      googleAnalytics: { id: 'G-PCR2QT1MRT', trigger: 'onNuxtReady' },
+      cloudflareWebAnalytics: { token: 'b03fd8dfd0cc4ac6a95b4f174f4eba16', trigger: 'onNuxtReady' },
+    },
   },
 
   nitro: {

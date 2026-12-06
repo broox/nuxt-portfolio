@@ -5,7 +5,7 @@ import tagsData from '~~/data/tags.json'
 const jobs: readonly Job[] = jobsData satisfies Job[]
 const tags: readonly Tag[] = tagsData satisfies Tag[]
 // projects.json is in ascending order. Show the newest project first.
-const projects: readonly Project[] = (projectsData satisfies Project[]).toReversed()
+const projects: readonly Project[] = [...(projectsData satisfies Project[])].reverse()
 
 export const getJobs = () => jobs
 export const getProjects = () => projects
