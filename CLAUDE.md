@@ -8,9 +8,11 @@ Derek Brooks's portfolio (https://broox.dev): a Nuxt app generated as a static s
 
 ```bash
 pnpm install
-pnpm dev                                          # http://localhost:3000
-pnpm typecheck && pnpm generate && pnpm validate  # same checks as CI; validate needs Java
-pnpm preview                                      # serve .output/public
+pnpm dev        # http://localhost:3000
+pnpm typecheck
+pnpm generate   # static site → .output/public
+pnpm validate   # W3C HTML validation of .output/public; needs Java
+pnpm preview    # serve .output/public
 ```
 
 ## Code style
