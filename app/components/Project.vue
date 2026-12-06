@@ -45,13 +45,7 @@ const { $getDisplayDate } = useNuxtApp()
 
 const displayTime = computed(() => $getDisplayDate(props.project.updatedAt))
 
-const latestVersion = computed(() => {
-  const versions = props.project.versions
-  if (versions) {
-    return versions[versions.length - 1]
-  }
-  return null
-})
+const latestVersion = computed(() => props.project.versions.at(-1))
 
 const previousVersionCount = computed(() => {
   if (!previousVersions.value) return ''

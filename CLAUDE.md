@@ -11,7 +11,7 @@ pnpm install
 pnpm dev        # http://localhost:3000
 pnpm typecheck
 pnpm generate   # static site → .output/public
-pnpm validate   # W3C HTML validation of .output/public; needs Java
+pnpm validate   # W3C HTML validation of .output/public
 pnpm preview    # serve .output/public
 ```
 
@@ -24,20 +24,21 @@ pnpm preview    # serve .output/public
 
 ## How the site works
 
+- **App code is in `app/`.** `~` resolves to `app/`; use `~~` for the project root (for example `~~/data/projects.json`).
 - **Content is JSON, not a CMS.** All portfolio content lives in `data/projects.json`, `data/jobs.json`, and `data/tags.json`. Shapes are defined in `types.d.ts` (global ambient types).
-- **The Pinia store (`store/index.ts`) serves the data**: it reverses `projects.json`, so **append new projects to the END of the array** and they display first. Getters: `featuredProjects`, `featuredTags`, `getProject`, `getProjectsForJob`, `getProjectsTagged`, `getTag`.
+- **The Pinia store (`app/store/index.ts`) serves the data**: it reverses `projects.json`, so **append new projects to the END of the array** and they display first. Getters: `featuredProjects`, `featuredTags`, `getProject`, `getProjectsForJob`, `getProjectsTagged`, `getTag`.
 - **Projects and tags are linked by slug.** `project.tags` holds tag slugs, and `project.job` holds a job slug (or `null`). A tag slug that doesn't exist in `tags.json` is silently dropped from the page.
 - **Descriptions are HTML strings** rendered with `v-html`. Keep markup valid, because `pnpm validate` will fail on broken HTML.
 - **Pages:** `/`, `/projects/`, `/projects/[slug]/`, `/tags/`, `/tags/[slug]/`, `/resume/`.
 - **SEO meta:** use the `usePageMeta({ title, description, image })` composable in each page. It sets OG tags and a canonical URL.
-- **Dates:** `$getDisplayDate()` (from `plugins/dates.ts`) formats `YYYY-MM-DD` as "Month YYYY" and a bare `YYYY` as the year.
+- **Dates:** `$getDisplayDate()` (from `app/plugins/dates.ts`) formats `YYYY-MM-DD` as "Month YYYY" and a bare `YYYY` as the year.
 
 ## Images
 
 - **File names follow a convention:**
   - Full screenshot: `public/images/{slug}.png`, or `public/images/{slug}-{version}.png` for a project version.
   - Thumbnail: `public/images/thumb/{slug}.gif`, or `{slug}-{version}.gif`.
-- `composables/useProjectImage.ts` renders only images listed in `#build/image-manifest` (built from `public/images` by `modules/image-manifest.ts`). A missing or misnamed image does not cause an error; it does not render.
+- `app/composables/useProjectImage.ts` renders only images listed in `#build/image-manifest` (built from `public/images` by `modules/image-manifest.ts`). A missing or misnamed image does not cause an error; it does not render.
 - **Do not import or glob images from `public/`.** Vite then copies them into `_nuxt/`.
 
 ## Routing and URLs
