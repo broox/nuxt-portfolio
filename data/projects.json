@@ -1896,7 +1896,7 @@
             {
                 "version": "v7",
                 "description": "This version modernizes the same stack instead of redesigning it. I upgraded the site from Nuxt 2 to Nuxt 4, converted it to TypeScript, and typed the JSON data so that a bad entry fails the build. CI now validates the HTML of every page, and deploys use GitHub's official Pages actions.\n\nI also replaced dated dependencies with what browsers and Nuxt now do on their own. The screenshot lightbox is a native dialog that grows out of the thumbnail with a view transition, and Nuxt Image generates AVIF and WebP thumbnails, which replaced more than 100 hand-made GIFs.",
-                "createdAt": "2025-11-01"
+                "createdAt": "2026-12-06"
             }
         ]
     }
