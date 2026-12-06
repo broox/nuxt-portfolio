@@ -2,14 +2,8 @@ import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { addTemplate, defineNuxtModule, updateTemplates } from 'nuxt/kit'
 
-/**
- * Lists which project screenshots and thumbnails exist in public/images at
- * build time and exposes them as `#build/image-manifest`.
- *
- * This replaces `import.meta.glob`, which made Vite copy every matched image
- * into `_nuxt/` under a hashed name — a full duplicate of public/images in
- * every deploy, used by nothing.
- */
+// Do not use import.meta.glob to find these images.
+// Vite then copies each image into _nuxt/, and the deploy has two copies.
 export default defineNuxtModule({
   meta: { name: 'image-manifest' },
   setup(_options, nuxt) {
@@ -29,7 +23,6 @@ export default defineNuxtModule({
       ].join('\n'),
     })
 
-    // Pick up images added or removed while the dev server is running.
     nuxt.hook('builder:watch', async (_event, path) => {
       if (path.includes('public/images/')) {
         await updateTemplates({ filter: template => template.filename === filename })

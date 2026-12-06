@@ -6,21 +6,19 @@ Derek Brooks's portfolio (https://broox.dev): a Nuxt app generated as a static s
 
 ## Commands
 
-Use `pnpm` only. Node is pinned in `.nvmrc` (run `nvm use` first), and the Node and pnpm majors are enforced by `engines` in `package.json`.
-
-- **Don't add a `packageManager` field.** With it, pnpm 12 writes a two-document `pnpm-lock.yaml` that GitHub's dependency graph can't read, which silently turns off Dependabot security alerts. CI installs pnpm 12 via `pnpm/action-setup` (`version: 12`).
-- **Dependency build scripts are allow-listed** in `pnpm-workspace.yaml` (`allowBuilds`). If a new dependency fails with `ERR_PNPM_IGNORED_BUILDS`, approve it deliberately with `pnpm approve-builds <pkg>`.
-
 ```bash
 pnpm install
-pnpm dev          # http://localhost:3000
-pnpm typecheck    # nuxt typecheck (vue-tsc)
-pnpm generate     # static site → .output/public
-pnpm validate     # W3C HTML validation of .output/public (needs Java; run after generate)
-pnpm preview      # serve the generated site
+pnpm dev                                          # http://localhost:3000
+pnpm typecheck && pnpm generate && pnpm validate  # same checks as CI; validate needs Java
+pnpm preview                                      # serve .output/public
 ```
 
-Before considering a change done, run `pnpm typecheck && pnpm generate && pnpm validate`. That is exactly what CI runs. There is no linter or test suite yet.
+## Code style
+
+- Keep code and config DRY. Do not repeat values, configuration, or versions. Refer to the single source.
+- Declare versions with current conventions (`.nvmrc`, `engines`). Do not hard-code versions in workflows or docs.
+- Do not write comments that restate the code. Write a comment only for a reason or a constraint that the code does not show.
+- Write comments in Simplified Technical English (ASD-STE100): short sentences, active voice, simple words.
 
 ## How the site works
 
@@ -34,11 +32,11 @@ Before considering a change done, run `pnpm typecheck && pnpm generate && pnpm v
 
 ## Images
 
-- **File names follow a convention**, and `composables/useProjectImage.ts` only renders images that exist. Which files exist comes from `#build/image-manifest`, a list that `modules/image-manifest.ts` builds from `public/images` at build time.
-- **Don't import or glob images from `public/`.** `import.meta.glob` makes Vite copy every match into `_nuxt/`, which duplicates the whole image library in the deploy.
+- **File names follow a convention:**
   - Full screenshot: `public/images/{slug}.png`, or `public/images/{slug}-{version}.png` for a project version.
   - Thumbnail: `public/images/thumb/{slug}.gif`, or `{slug}-{version}.gif`.
-- A missing image is not an error. The thumbnail simply won't render, so double-check file names.
+- `composables/useProjectImage.ts` renders only images listed in `#build/image-manifest` (built from `public/images` by `modules/image-manifest.ts`). A missing or misnamed image does not cause an error; it does not render.
+- **Do not import or glob images from `public/`.** Vite then copies them into `_nuxt/`.
 
 ## Routing and URLs
 
