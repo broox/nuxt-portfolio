@@ -1,19 +1,8 @@
 const title = 'Derek Brooks\'s Portfolio'
 const description = 'Professional tech lead, software engineer, and product architect. I\'ve built software and teams for startups, small businesses, and Fortune 100 companies.'
 
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@nuxt/image', '@nuxt/scripts', '@nuxtjs/robots', '@nuxtjs/sitemap'],
-
-  components: true,
-
-  css: ['~/assets/css/main.css'],
-
-  site: {
-    url: 'https://broox.dev',
-    name: title,
-    trailingSlash: true,
-  },
+  modules: ['@nuxt/eslint', '@nuxt/image', '@nuxt/scripts', '@nuxtjs/robots', '@nuxtjs/sitemap'],
 
   app: {
     head: {
@@ -41,36 +30,39 @@ export default defineNuxtConfig({
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         { rel: 'manifest', href: '/site.webmanifest' },
       ],
-    }
-  },
-
-  scripts: {
-    registry: {
-      googleAnalytics: { id: 'G-PCR2QT1MRT', trigger: 'onNuxtReady' },
-      cloudflareWebAnalytics: { token: 'b03fd8dfd0cc4ac6a95b4f174f4eba16', trigger: 'onNuxtReady' },
     },
   },
+
+  css: ['~/assets/css/main.css'],
+
+  router: {
+    options: {
+      strict: false,
+    },
+  },
+
+  site: {
+    url: 'https://broox.dev',
+    name: title,
+    trailingSlash: true,
+  },
+  experimental: {
+    defaults: {
+      nuxtLink: {
+        trailingSlash: 'append',
+      },
+    },
+  },
+
+  compatibilityDate: '2026-12-06',
 
   nitro: {
     prerender: {
       routes: ['/'],
       autoSubfolderIndex: false,
       crawlLinks: true,
-      failOnError: false
-    }
-  },
-
-  router: {
-    options: {
-      strict: false,
-    }
-  },
-  experimental: {
-    defaults: {
-      nuxtLink: {
-        trailingSlash: 'append'
-      }
-    }
+      failOnError: false,
+    },
   },
 
   typescript: {
@@ -84,5 +76,20 @@ export default defineNuxtConfig({
     },
   },
 
-  compatibilityDate: '2026-12-06'
+  eslint: {
+    config: {
+      stylistic: true,
+    },
+  },
+
+  scripts: {
+    registry: {
+      googleAnalytics: { id: 'G-PCR2QT1MRT', trigger: 'onNuxtReady' },
+      cloudflareWebAnalytics: { token: 'b03fd8dfd0cc4ac6a95b4f174f4eba16', trigger: 'onNuxtReady' },
+    },
+  },
+
+  sitemap: {
+    zeroRuntime: true,
+  },
 })

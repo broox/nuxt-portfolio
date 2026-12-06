@@ -5,16 +5,26 @@
       <h4>{{ job.timespan }}</h4>
     </header>
     <ul>
-      <li v-for="task in job.tasks" :key="task">{{ task }}</li>
-      <li v-if="projects.length" class="projects">
+      <li
+        v-for="task in job.tasks"
+        :key="task"
+      >
+        {{ task }}
+      </li>
+      <li
+        v-if="projects.length"
+        class="projects"
+      >
         Projects:
-        <span v-for="project in projects" :key="project.slug">
+        <span
+          v-for="project in projects"
+          :key="project.slug"
+        >
           <NuxtLink :to="`/projects/${project.slug}/`">{{ project.title }}</NuxtLink>
         </span>
       </li>
     </ul>
   </article>
-
 </template>
 
 <script setup lang="ts">

@@ -19,11 +19,17 @@
     <footer>
       <div>
         Copyright &copy; {{ year }} Derek Brooks<br>
-        <a href="https://github.com/broox/nuxt-portfolio" target="_blank">source code</a> &middot;
-        <a :href="validateURL" target="_blank">valid markup</a>
+        <a
+          href="https://github.com/broox/nuxt-portfolio"
+          target="_blank"
+        >source code</a> &middot;
+        <a
+          :href="validateURL"
+          target="_blank"
+        >valid markup</a>
       </div>
     </footer>
-    <Lightbox />
+    <ImageLightbox />
   </div>
 </template>
 
