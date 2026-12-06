@@ -1865,22 +1865,22 @@
         "versions": [
             {
                 "version": "v1",
-                "description": "My first portfolio was a single PHP page on my personal site, derek.broox.com. It listed my web design and database projects, starting with <a href=\"/projects/brooksfsw/\">BrooksFSW</a>, the Cornell College <a href=\"/projects/paac/\">PAAC</a> site, and <a href=\"/projects/computing-services/\">Computing Services</a>.",
+                "description": "My first portfolio was a single PHP page on my personal site, derek.broox.com. It listed some of my very first web design and database app projects.",
                 "createdAt": "2001"
             },
             {
                 "version": "v2",
-                "description": "When my portfolio page got too big, I moved it to its own subdomain, work.broox.com, under the name Broox Productions. It was a table-based PHP site that split my freelance work into web, database, graphics, video, and photo sections, and loaded each section into an inline frame.\n\nIn November 2002 I removed the old portfolio page from derek.broox.com.",
+                "description": "When my portfolio page got too big, I moved it to its own subdomain, work.broox.com, under the name Broox Productions. It was a table-based PHP site that split my freelance work into web, database, graphics, video, and photo sections, and loaded each section into an inline frame.",
                 "createdAt": "2002-09-22"
             },
             {
                 "version": "v3",
-                "description": "In 2006 I moved my portfolio to broox.com/work and dropped the Broox Productions name. It was a single PHP page that listed every project, newest first, with a thumbnail, a short write-up, its tags, and a link. The GIF thumbnails from this version are still the thumbnails on this site today.",
+                "description": "In 2006 I moved my portfolio to broox.com/work and dropped the Broox Productions name. It was a single PHP page that listed every project, newest first, with a thumbnail, a short write-up, its tags, and a link.",
                 "createdAt": "2006-04-28"
             },
             {
                 "version": "v4",
-                "description": "Version 4 turned the page into a small PHP application backed by MySQL. Projects, versions, and tags each got their own table, and the site got the structure it still has: featured projects, all projects, project tags, and a resume. I used Prototype, Scriptaculous, and Lightbox to show full-size screenshots.",
+                "description": "Version 4 turned the page into a small PHP application backed by MySQL. Projects, versions, and tags each got their own table, and the site introduced the ability to feature projects or browse them by tags. I used Prototype, Scriptaculous, and Lightbox to show full-size screenshots.",
                 "createdAt": "2009"
             },
             {
@@ -1890,12 +1890,12 @@
             },
             {
                 "version": "v6",
-                "description": "This is the first version that was not part of broox.com. I moved the data from MySQL to JSON and rebuilt the site in Vue with Nuxt. It is generated as a static site and hosted on GitHub Pages at broox.dev. I started on the Nuxt 3 release candidate and went back to Nuxt 2 a few days later to get it deployed.",
+                "description": "This is the first version that was not part of broox.com. I moved the data from MySQL to JSON and rebuilt the site in Vue with Nuxt. It is generated as a static site and hosted on GitHub Pages at broox.dev.",
                 "createdAt": "2022-08-20"
             },
             {
                 "version": "v7",
-                "description": "This version modernizes the same stack instead of redesigning it. I moved the site to Nuxt 4 and TypeScript, typed the JSON data so that a bad entry fails the build, and added HTML validation to CI.",
+                "description": "This version modernizes the same stack instead of redesigning it. I upgraded the site from Nuxt 2 to Nuxt 4, converted it to TypeScript, and typed the JSON data so that a bad entry fails the build. CI now validates the HTML of every page, and deploys use GitHub's official Pages actions.\n\nI also replaced dated dependencies with what browsers and Nuxt now do on their own. The screenshot lightbox is a native dialog that grows out of the thumbnail with a view transition, and Nuxt Image generates AVIF and WebP thumbnails, which replaced more than 100 hand-made GIFs.",
                 "createdAt": "2025-11-01"
             }
         ]
