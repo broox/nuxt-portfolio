@@ -22,7 +22,7 @@
 
     <div v-if="previousVersions" class="previous">
       <h3 @click="toggleVersions" class="toggle">{{ previousVersionCount }} <span></span></h3>
-      <div class="versions">
+      <div class="versions" @transitionend="releaseHeight">
         <Version :version="version" :project="project" v-for="version in previousVersions" :key="version.version" />
       </div>
     </div>
@@ -70,10 +70,21 @@ const toggleVersions = (event: Event) => {
 
   if (parent.classList.contains(expanded)) {
     parent.classList.remove(expanded)
+    // A transition cannot start from height auto. Set the current height in pixels and force a reflow first.
+    versions.style.height = `${versions.scrollHeight}px`
+    void versions.offsetHeight
     versions.style.height = '0px'
   } else {
     parent.classList.add(expanded)
     versions.style.height = `${versions.scrollHeight}px`
+  }
+}
+
+// Lazy thumbnails load after the expand starts, so a fixed height cuts them off. Release the height when the expand ends.
+const releaseHeight = (event: TransitionEvent) => {
+  const versions = event.currentTarget as HTMLElement
+  if (event.target === versions && event.propertyName === 'height' && versions.style.height !== '0px') {
+    versions.style.height = 'auto'
   }
 }
 </script>
