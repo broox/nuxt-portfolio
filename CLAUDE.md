@@ -25,6 +25,7 @@ pnpm preview    # serve .output/public
 - Do not write comments that restate the code. Write a comment only for a reason or a constraint that the code does not show.
 - Write comments in Simplified Technical English (ASD-STE100): short sentences, active voice, simple words.
 - Give components multi-word names (`ProjectCard`, not `Project`). ESLint enforces this.
+- Use the color variables in `app/assets/css/main.css` instead of color values. Each variable sets its light and dark value once with `light-dark()`.
 - Add tests in `test/nuxt/` (Vitest with the Nuxt environment, so auto-imports work).
 
 ## How the site works

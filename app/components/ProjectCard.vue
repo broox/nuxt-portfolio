@@ -122,8 +122,7 @@ const releaseHeight = (event: TransitionEvent) => {
 <style scoped>
 header {
   align-items: baseline;
-  background-color: #fff;
-  border-bottom: 1px solid #666;
+  border-bottom: 1px solid var(--color-muted);
   display: flex;
   justify-content: space-between;
   margin: 1.5em 0 0.5em;
@@ -135,26 +134,26 @@ h2 {
   font-weight: 600;
   margin: 0;
   padding: 0;
-}
 
-h2 a {
-  color: black;
-}
+  a {
+    color: var(--color-text);
 
-h2 a:hover {
-  color: rgb(37 99 235);
+    &:hover {
+      color: var(--color-link);
+    }
+  }
 }
 
 time {
-  color: #666;
+  color: var(--color-muted);
   font-size: 1em;
   margin-left: 1em;
   white-space: nowrap;
 }
 
 /*
-Helper to align the timespan to the baseline of the *last* line of the project.title when the title wraps to more than 1 line.
-Per CSS 2.1: The baseline of an 'inline-block' is the baseline of its last line box in the normal flow.
+An inline-block uses the baseline of its last line.
+This aligns the date with the last line of a title that wraps.
 */
 h2 > a, span > time {
   display: inline-block;
@@ -176,17 +175,13 @@ ul li {
   justify-content: flex-start;
   list-style: none;
   white-space: pre-wrap;
+
+  &:not(:last-child)::after {
+    content: ', ';
+  }
 }
 
-ul li:not(:last-child):after {
-  content: ', ';
-}
-
-.description {
-  margin: 1em 0;
-}
-
-.latest {
+.description, .latest {
   margin: 1em 0;
 }
 
@@ -198,29 +193,28 @@ h3 {
   font-size: 1em;
   font-weight: 500;
   margin: 1em 0;
-}
 
-h3.toggle {
-  color: #777;
-  cursor: pointer;
-  margin: 0;
-  position: relative;
-}
+  &.toggle {
+    color: var(--color-subtle);
+    cursor: pointer;
+    margin: 0;
+    position: relative;
 
-h3.toggle span {
-  display: inline-block;
-  margin-left: 0.25em;
-  transition: all 0.2s ease-in-out;
-
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: .25em 0 .25em .5em;
-  border-color: transparent transparent transparent #777;
+    span {
+      border-color: transparent transparent transparent var(--color-subtle);
+      border-style: solid;
+      border-width: .25em 0 .25em .5em;
+      display: inline-block;
+      height: 0;
+      margin-left: 0.25em;
+      transition: all 0.2s ease-in-out;
+      width: 0;
+    }
+  }
 }
 
 .versions {
-  border-left: 2px solid #DDD;
+  border-left: 2px solid var(--color-border);
   height: 0px;
   margin: 1em 0 0 0.25em;
   overflow-y: hidden;
@@ -230,10 +224,10 @@ h3.toggle span {
 
 .expanded {
   margin-bottom: 1em;
-}
 
-.expanded h3 span {
-  transform: rotate(90deg);
+  h3 span {
+    transform: rotate(90deg);
+  }
 }
 
 p {
@@ -242,11 +236,11 @@ p {
 
 footer {
   margin: 0;
-}
 
-footer::after {
-  content: "";
-  clear: both;
-  display: table;
+  &::after {
+    clear: both;
+    content: "";
+    display: table;
+  }
 }
 </style>

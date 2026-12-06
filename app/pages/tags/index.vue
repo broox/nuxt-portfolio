@@ -55,28 +55,28 @@ usePageMeta({
 </script>
 
 <style scoped>
-  .tag-section {
-    margin: 3rem 0 4rem;
-    line-height: 3rem;
-  }
+.tag-section {
+  line-height: 3rem;
+  margin: 3rem 0 4rem;
 
-  .tag-section h2 {
-    border-bottom: 1px solid #666;
+  h2 {
+    border-bottom: 1px solid var(--color-muted);
     font-size: 1.5rem;
     font-weight: 600;
     margin: 0;
     padding: 0 0 0.5em;
   }
+}
 
-  .tags {
-    display: block;
-    line-height: 2rem;
-    margin-top: 2rem;
-    text-align: center;
-  }
+.tags {
+  display: block;
+  line-height: 2rem;
+  margin-top: 2rem;
+  text-align: center;
 
-  .tags li {
+  li {
     display: inline-block;
     white-space: nowrap;
   }
+}
 </style>

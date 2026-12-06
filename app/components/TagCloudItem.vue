@@ -26,12 +26,13 @@ const url = computed(() => `/tags/${props.tag.slug}/`)
 </script>
 
 <style scoped>
-  a {
-    padding: 0.5rem;
-  }
-  a:hover {
-    background-color: rgb(37, 99, 235);
+a {
+  padding: 0.5rem;
+
+  &:hover {
+    background-color: var(--color-accent);
     border-radius: 0.25em;
-    color: white;
+    color: #fff;
   }
+}
 </style>

@@ -44,11 +44,11 @@ const open = (event: MouseEvent) => {
 
 <style scoped>
 a :deep(img) {
-  border: 1px solid #DDD;
+  border: 1px solid var(--color-border);
   border-radius: 0.25em;
-  height: auto;
   float: left;
-  max-width: 150px;
+  height: auto;
   margin: 0 1em 1em 0;
+  max-width: 150px;
 }
 </style>
