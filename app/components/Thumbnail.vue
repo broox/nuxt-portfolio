@@ -1,34 +1,24 @@
 <template>
-  <a
-    v-if="screenshot.image"
-    :href="screenshot.image"
-    @click.prevent="showScreenshot"
-  >
-    <img
-      :src="screenshot.thumbnail"
-      :alt="alt"
-      loading="lazy"
-    />
+  <a v-if="screenshot" :href="fullSize" @click.prevent="open">
+    <NuxtImg :src="screenshot" :alt width="150" densities="x1 x2" format="avif" loading="lazy" />
   </a>
 </template>
 
 <script setup lang="ts">
-import * as basicLightbox from 'basiclightbox'
-
 const props = defineProps<{
   project: Project
   version?: ProjectVersion
 }>()
 
-const screenshot = computed(() => getProjectImage(props.project, props.version))
+const lightbox = useLightbox()
+const img = useImage()
 
+const screenshot = computed(() => getProjectImage(props.project, props.version))
+const fullSize = computed(() => screenshot.value && img(screenshot.value, { format: 'avif' }))
 const alt = computed(() => `Screenshot of ${props.project.title}`)
 
-const showScreenshot = () => {
-  if (screenshot.value.image) {
-    const instance = basicLightbox.create(`<img src="${screenshot.value.image}"/>`)
-    instance.show()
-  }
+const open = () => {
+  if (fullSize.value) lightbox.value = { src: fullSize.value, alt: alt.value }
 }
 </script>
 

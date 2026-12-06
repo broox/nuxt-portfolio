@@ -12,12 +12,11 @@ if (!project) {
   throw createError({ statusCode: 404, message: 'Project not found' })
 }
 
-const { image } = getProjectImage(project, project.versions.at(-1))
-const { baseURL } = useRuntimeConfig().public
+const image = getProjectImage(project, project.versions.at(-1))
 
 usePageMeta({
   title: `${project.title} by Derek Brooks`,
   description: project.description,
-  image: image && `${baseURL}${image}`
+  image: image && `${useSiteConfig().url}${image}`
 })
 </script>

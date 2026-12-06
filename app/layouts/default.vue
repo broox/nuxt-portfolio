@@ -23,27 +23,22 @@
         <a :href="validateURL" target="_blank">valid markup</a>
       </div>
     </footer>
+    <Lightbox />
   </div>
 </template>
 
-<script setup>
-const ogImage = '/images/derek-brooks.jpeg'
-
-const config = useRuntimeConfig()
+<script setup lang="ts">
 const route = useRoute()
+const { url: siteURL } = useSiteConfig()
 
 const year = new Date().getFullYear()
 const validateURL = computed(() => {
   const url = new URL('https://validator.w3.org/nu/')
-  url.searchParams.append('doc', config.public.baseURL + route.path)
+  url.searchParams.append('doc', siteURL + route.path)
   return url.toString()
 })
 
-useHead({
-  meta: [
-    { property: 'og:image', content: config.public.baseURL + ogImage }
-  ]
-})
+useSeoMeta({ ogImage: `${siteURL}/images/derek-brooks.jpeg` })
 </script>
 
 <style scoped>

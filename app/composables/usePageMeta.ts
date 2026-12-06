@@ -1,71 +1,22 @@
-const truncateDescription = (description: string | null, maxLength: number = 155): string | null => {
-  if (!description) return null
-  return description.length > maxLength ? `${description.substring(0, maxLength)}…` : description
-}
+const truncate = (text: string, maxLength = 155) =>
+  text.length > maxLength ? `${text.slice(0, maxLength)}…` : text
 
 export const usePageMeta = ({ title, description, image }: {
-  title?: string
+  title: string
   description?: string | null
   image?: string
 }) => {
-  const route = useRoute()
-  const config = useRuntimeConfig()
+  const path = useRoute().path
+  const url = new URL(path.endsWith('/') ? path : `${path}/`, useSiteConfig().url).href
+  const summary = description ? truncate(description) : undefined
 
-  // Ensure canonical URLs have a trailing slash
-  const canonicalURL = computed(() => {
-    const fullURL = `${config.public.baseURL}${route.fullPath}`
-    return fullURL.endsWith('/') ? fullURL : `${fullURL}/`
-  })
-
-  const metaTags = computed(() => {
-    const meta: any[] = []
-
-    meta.push({
-      property: 'og:url',
-      content: canonicalURL.value
-    })
-
-    if (title) {
-      meta.push({
-        property: 'og:title',
-        content: title
-      })
-    }
-
-    if (description) {
-      const truncatedDesc = truncateDescription(description)
-      if (truncatedDesc) {
-        meta.push(
-          {
-            name: 'description',
-            content: truncatedDesc
-          },
-          {
-            property: 'og:description',
-            content: truncatedDesc
-          }
-        )
-      }
-    }
-
-    if (image) {
-      meta.push({
-        property: 'og:image',
-        content: image
-      })
-    }
-
-    return meta
-  })
-
-  useHead(() => ({
+  useSeoMeta({
     title,
-    meta: metaTags.value,
-    link: [
-      {
-        rel: 'canonical',
-        href: canonicalURL.value
-      }
-    ]
-  }))
+    ogTitle: title,
+    description: summary,
+    ogDescription: summary,
+    ogUrl: url,
+    ogImage: image,
+  })
+  useHead({ link: [{ rel: 'canonical', href: url }] })
 }

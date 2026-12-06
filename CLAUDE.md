@@ -31,14 +31,15 @@ pnpm preview    # serve .output/public
 - **Projects and tags are linked by slug.** `project.tags` holds tag slugs, and `project.job` holds a job slug (or `null`). A tag slug that doesn't exist in `tags.json` is silently dropped from the page.
 - **Descriptions are HTML strings** rendered with `v-html`. Keep markup valid, because `pnpm validate` will fail on broken HTML.
 - **Pages:** `/`, `/projects/`, `/projects/[slug]/`, `/tags/`, `/tags/[slug]/`, `/resume/`.
-- **SEO meta:** use the `usePageMeta({ title, description, image })` composable in each page. It sets OG tags and a canonical URL.
+- **SEO meta:** call `usePageMeta({ title, description, image })` in each page. It wraps `useSeoMeta` and sets the canonical URL. The site URL comes from `site.url` in `nuxt.config.ts` (`useSiteConfig()`); `@nuxtjs/sitemap` and `@nuxtjs/robots` generate `sitemap.xml` and `robots.txt` from it.
+- **Analytics:** Google Analytics and Cloudflare Web Analytics load through `@nuxt/scripts` (`scripts.registry` in `nuxt.config.ts`).
+- **Lightbox:** set `useLightbox()` to `{ src, alt }` to open the shared native `<dialog>` in `app/components/Lightbox.vue`.
 - **Dates:** `formatDisplayDate()` (`app/utils/date.ts`) formats `YYYY-MM-DD` as "Month YYYY" and keeps a bare `YYYY` as is.
 
 ## Images
 
-- **File names follow a convention:**
-  - Full screenshot: `public/images/{slug}.png`, or `public/images/{slug}-{version}.png` for a project version.
-  - Thumbnail: `public/images/thumb/{slug}.gif`, or `{slug}-{version}.gif`.
+- **One PNG per project or version:** `public/images/{slug}.png`, or `public/images/{slug}-{version}.png`. Do not add thumbnails. `@nuxt/image` (`<NuxtImg>`, `useImage()`) generates AVIF thumbnails and full-size copies into `/_ipx/` at build time.
+- `og:image` uses the original PNG. Some social platforms do not read AVIF.
 - `getProjectImage()` (`app/utils/projectImage.ts`) returns only images listed in `#build/image-manifest` (built from `public/images` by `modules/image-manifest.ts`). A missing or misnamed image does not cause an error; it does not render.
 - **Do not import or glob images from `public/`.** Vite then copies them into `_nuxt/`.
 
