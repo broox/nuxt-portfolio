@@ -16,11 +16,8 @@
   </div>
 </template>
 
-<script setup>
-import { useStore } from '~/store'
-
-const store = useStore()
-const featuredProjects = computed(() => store.featuredProjects)
+<script setup lang="ts">
+const { featuredProjects } = usePortfolio()
 
 usePageMeta({
   title: "Derek Brooks's Portfolio",

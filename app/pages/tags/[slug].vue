@@ -11,40 +11,23 @@
   </div>
 </template>
 
-<script setup>
-import { useStore } from '~/store'
-
+<script setup lang="ts">
 const route = useRoute()
-const store = useStore()
+const { getTag, getProjectsTagged } = usePortfolio()
 
-const tag = computed(() => {
-  const t = store.getTag(route.params.slug)
-  if (!t) {
-    throw createError({
-      statusCode: 404,
-      message: 'Tag not found'
-    })
-  }
-  return t
-})
+const slug = String(route.params.slug)
+const tag = getTag(slug)
+if (!tag) {
+  throw createError({ statusCode: 404, message: 'Tag not found' })
+}
 
-const projects = computed(() => store.getProjectsTagged(route.params.slug))
-
-const be = computed(() => projects.value.length === 1 ? 'is' : 'are')
-
-const projectCount = computed(() => {
-  let text = `${projects.value.length} project`
-  if (projects.value.length !== 1) {
-    text = `${text}s`
-  }
-  return text
-})
-
-const title = computed(() => `${tag.value.name} by Derek Brooks`)
+const projects = getProjectsTagged(slug)
+const be = projects.length === 1 ? 'is' : 'are'
+const projectCount = `${projects.length} project${projects.length === 1 ? '' : 's'}`
 
 usePageMeta({
-  title: title.value,
-  description: tag.value.description
+  title: `${tag.name} by Derek Brooks`,
+  description: tag.description
 })
 </script>
 

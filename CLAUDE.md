@@ -25,13 +25,13 @@ pnpm preview    # serve .output/public
 ## How the site works
 
 - **App code is in `app/`.** `~` resolves to `app/`; use `~~` for the project root (for example `~~/data/projects.json`).
-- **Content is JSON, not a CMS.** All portfolio content lives in `data/projects.json`, `data/jobs.json`, and `data/tags.json`. Shapes are defined in `types.d.ts` (global ambient types).
-- **The Pinia store (`app/store/index.ts`) serves the data**: it reverses `projects.json`, so **append new projects to the END of the array** and they display first. Getters: `featuredProjects`, `featuredTags`, `getProject`, `getProjectsForJob`, `getProjectsTagged`, `getTag`.
+- **Content is JSON, not a CMS.** All portfolio content lives in `data/projects.json`, `data/jobs.json`, and `data/tags.json`. Their types are in `shared/types/portfolio.ts` (auto-imported). `usePortfolio()` checks the JSON against them with `satisfies`, so a data/type mismatch fails `pnpm typecheck`.
+- **`usePortfolio()` (`app/composables/usePortfolio.ts`) serves the data.** It reverses `projects.json`, so **append new projects to the END of the array** and they display first. The data is read-only; derive values instead of changing it.
 - **Projects and tags are linked by slug.** `project.tags` holds tag slugs, and `project.job` holds a job slug (or `null`). A tag slug that doesn't exist in `tags.json` is silently dropped from the page.
 - **Descriptions are HTML strings** rendered with `v-html`. Keep markup valid, because `pnpm validate` will fail on broken HTML.
 - **Pages:** `/`, `/projects/`, `/projects/[slug]/`, `/tags/`, `/tags/[slug]/`, `/resume/`.
 - **SEO meta:** use the `usePageMeta({ title, description, image })` composable in each page. It sets OG tags and a canonical URL.
-- **Dates:** `$getDisplayDate()` (from `app/plugins/dates.ts`) formats `YYYY-MM-DD` as "Month YYYY" and a bare `YYYY` as the year.
+- **Dates:** `formatDisplayDate()` (`app/utils/date.ts`) formats `YYYY-MM-DD` as "Month YYYY" and keeps a bare `YYYY` as is.
 
 ## Images
 

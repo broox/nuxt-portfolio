@@ -4,39 +4,20 @@
   </div>
 </template>
 
-<script setup>
-import { useStore } from '~/store'
-
+<script setup lang="ts">
 const route = useRoute()
+const { getProject } = usePortfolio()
 
-const store = useStore()
+const project = getProject(String(route.params.slug))
+if (!project) {
+  throw createError({ statusCode: 404, message: 'Project not found' })
+}
 
-const project = computed(() => {
-  const proj = store.getProject(route.params.slug)
-  if (!proj) {
-    throw createError({
-      statusCode: 404,
-      message: 'Project not found'
-    })
-  }
-  return proj
-})
-
-const title = computed(() => `${project.value.title} by Derek Brooks`)
-
-const latestVersion = computed(() => {
-  const versions = project.value.versions
-  if (versions && versions.length > 0) {
-    return versions[versions.length - 1]
-  }
-  return null
-})
-
-const { imgURL } = useProjectImage(project.value, latestVersion.value)
+const { imgURL } = useProjectImage(project, project.versions.at(-1))
 
 usePageMeta({
-  title: title.value,
-  description: project.value.description,
+  title: `${project.title} by Derek Brooks`,
+  description: project.description,
   image: imgURL.value
 })
 </script>

@@ -15,9 +15,7 @@ const props = defineProps<{
   version: ProjectVersion
 }>()
 
-const { $getDisplayDate } = useNuxtApp()
-
-const displayTime = computed(() => $getDisplayDate(props.version.createdAt))
+const displayTime = computed(() => formatDisplayDate(props.version.createdAt))
 </script>
 
 <style scoped>

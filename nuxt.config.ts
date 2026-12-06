@@ -3,8 +3,6 @@ const description = 'Professional tech lead, software engineer, and product arch
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@pinia/nuxt'],
-
   components: true,
 
   css: [
@@ -79,6 +77,17 @@ export default defineNuxtConfig({
         trailingSlash: 'append'
       }
     }
+  },
+
+  typescript: {
+    tsConfig: {
+      compilerOptions: {
+        noUnusedLocals: true,
+        noUnusedParameters: true,
+        noImplicitReturns: true,
+        noFallthroughCasesInSwitch: true,
+      },
+    },
   },
 
   compatibilityDate: '2026-12-06'

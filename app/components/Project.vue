@@ -34,16 +34,13 @@
 </template>
 
 <script setup lang="ts">
-import { useStore } from '~/store'
-
 const props = defineProps<{
   project: Project
 }>()
 
-const store = useStore()
-const { $getDisplayDate } = useNuxtApp()
+const { getTag } = usePortfolio()
 
-const displayTime = computed(() => $getDisplayDate(props.project.updatedAt))
+const displayTime = computed(() => formatDisplayDate(props.project.updatedAt))
 
 const latestVersion = computed(() => props.project.versions.at(-1))
 
@@ -64,16 +61,7 @@ const previousVersions = computed(() => {
   return null
 })
 
-const tags = computed(() => {
-  const tagList: Tag[] = []
-  props.project.tags.forEach((tag) => {
-    const resolvedTag = store.getTag(tag)
-    if (resolvedTag) {
-      tagList.push(resolvedTag)
-    }
-  })
-  return tagList
-})
+const tags = computed(() => props.project.tags.flatMap(slug => getTag(slug) ?? []))
 
 const url = computed(() => `/projects/${props.project.slug}/`)
 
