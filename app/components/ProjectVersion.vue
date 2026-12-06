@@ -2,9 +2,12 @@
   <div>
     <h4>{{ version.version }} <span>{{ displayTime }}</span></h4>
     <div>
-      <Thumbnail :project="project" :version="version"/>
-      <div v-html="version.description"></div>
-      <div class="clear"/>
+      <ProjectThumbnail
+        :project="project"
+        :version="version"
+      />
+      <div v-html="version.description" />
+      <div class="clear" />
     </div>
   </div>
 </template>

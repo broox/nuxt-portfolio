@@ -1,6 +1,19 @@
 <template>
-  <a v-if="screenshot && fullSize" :href="fullSize.webp" @click.prevent="open">
-    <NuxtPicture :src="screenshot" :alt width="150" sizes="150px" densities="x1 x2" format="avif" legacy-format="webp" loading="lazy" />
+  <a
+    v-if="screenshot && fullSize"
+    :href="fullSize.webp"
+    @click.prevent="open"
+  >
+    <NuxtPicture
+      :src="screenshot"
+      :alt
+      width="150"
+      sizes="150px"
+      densities="x1 x2"
+      format="avif"
+      legacy-format="webp"
+      loading="lazy"
+    />
   </a>
 </template>
 

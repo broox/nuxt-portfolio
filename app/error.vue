@@ -2,7 +2,10 @@
   <NuxtLayout>
     <div class="error">
       <h1>{{ message }}</h1>
-      <a href="/" @click.prevent="clearError({ redirect: '/' })">Back to Portfolio</a>
+      <a
+        href="/"
+        @click.prevent="clearError({ redirect: '/' })"
+      >Back to Portfolio</a>
     </div>
   </NuxtLayout>
 </template>
@@ -13,7 +16,7 @@ import type { NuxtError } from '#app'
 const props = defineProps<{ error: NuxtError }>()
 
 const message = computed(() =>
-  props.error.statusCode === 404 ? 'Page not found' : props.error.message || 'An error occurred'
+  props.error.statusCode === 404 ? 'Page not found' : props.error.message || 'An error occurred',
 )
 
 useHead({ title: message })

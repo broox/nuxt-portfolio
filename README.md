@@ -30,7 +30,9 @@ pnpm install
 These are the same checks CI runs on every pull request:
 
 ```bash
+pnpm lint        # ESLint (pnpm lint:fix to auto-fix)
 pnpm typecheck   # TypeScript type checking
+pnpm test        # Vitest unit tests
 pnpm generate    # generate the static site into .output/public
 pnpm validate    # W3C HTML validation of the generated site
 ```

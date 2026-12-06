@@ -5,10 +5,16 @@
       <div class="contact">
         <div class="address">
           Des Moines, Iowa<br>
-          <a href="https://www.broox.com" title="Derek Brooks">www.broox.com</a>
+          <a
+            href="https://www.broox.com"
+            title="Derek Brooks"
+          >www.broox.com</a>
         </div>
         <div class="info">
-          <a href="mailto:derek@broox.com" title="E-mail Derek Brooks">derek@broox.com</a><br>
+          <a
+            href="mailto:derek@broox.com"
+            title="E-mail Derek Brooks"
+          >derek@broox.com</a><br>
           1-951-282-7669
         </div>
       </div>
@@ -16,7 +22,11 @@
 
     <section class="experience">
       <h2>Experience</h2>
-      <Job v-for="job in jobs" :job="job" :key="job.slug" />
+      <ResumeJob
+        v-for="job in jobs"
+        :key="job.slug"
+        :job="job"
+      />
     </section>
 
     <section class="skills">
@@ -54,9 +64,8 @@
 <script setup lang="ts">
 const jobs = getJobs()
 
-usePageMeta({ title: "Derek Brooks's Resume" })
+usePageMeta({ title: 'Derek Brooks\'s Resume' })
 </script>
-
 
 <style scoped>
 .contact {

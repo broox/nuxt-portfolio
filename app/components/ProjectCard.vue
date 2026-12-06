@@ -5,30 +5,59 @@
       <span><time :datetime="project.updatedAt">{{ displayTime }}</time></span>
     </header>
     <ul v-if="tags">
-      <li v-for="tag in tags" :key="tag.slug">
+      <li
+        v-for="tag in tags"
+        :key="tag.slug"
+      >
         <NuxtLink :to="`/tags/${tag.slug}/`">{{ tag.name }}</NuxtLink>
       </li>
     </ul>
 
     <div class="description">
-      <Thumbnail :project="project" :version="latestVersion"/>
-      <div v-html="project.description"></div>
+      <ProjectThumbnail
+        :project="project"
+        :version="latestVersion"
+      />
+      <div v-html="project.description" />
     </div>
 
-    <div v-if="latestVersion" class="latest">
+    <div
+      v-if="latestVersion"
+      class="latest"
+    >
       <h3>{{ latestVersion.version }} - latest version</h3>
-      <p v-html="latestVersion.description"></p>
+      <p v-html="latestVersion.description" />
     </div>
 
-    <div v-if="previousVersions" class="previous">
-      <h3 @click="toggleVersions" class="toggle">{{ previousVersionCount }} <span></span></h3>
-      <div class="versions" @transitionend="releaseHeight">
-        <Version :version="version" :project="project" v-for="version in previousVersions" :key="version.version" />
+    <div
+      v-if="previousVersions"
+      class="previous"
+    >
+      <h3
+        class="toggle"
+        @click="toggleVersions"
+      >
+        {{ previousVersionCount }} <span />
+      </h3>
+      <div
+        class="versions"
+        @transitionend="releaseHeight"
+      >
+        <ProjectVersion
+          v-for="version in previousVersions"
+          :key="version.version"
+          :version="version"
+          :project="project"
+        />
       </div>
     </div>
 
     <footer>
-      <a :href="project.url" target="_blank" v-if="project.url">{{ project.url }}</a>
+      <a
+        v-if="project.url"
+        :href="project.url"
+        target="_blank"
+      >{{ project.url }}</a>
     </footer>
   </article>
 </template>
@@ -74,7 +103,8 @@ const toggleVersions = (event: Event) => {
     versions.style.height = `${versions.scrollHeight}px`
     void versions.offsetHeight
     versions.style.height = '0px'
-  } else {
+  }
+  else {
     parent.classList.add(expanded)
     versions.style.height = `${versions.scrollHeight}px`
   }
