@@ -22,7 +22,7 @@ const props = defineProps<{
   job: Job
 }>()
 
-const projects = computed(() => getProjectsForJob(props.job.slug).toReversed())
+const projects = computed(() => getProjectsForJob(props.job.slug).reverse())
 </script>
 
 <style scoped>
