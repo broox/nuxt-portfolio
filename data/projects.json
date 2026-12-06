@@ -1843,7 +1843,7 @@
     {
         "slug": "broox-dev",
         "title": "broox.dev",
-        "description": "This portfolio. Since 2001 I have kept a catalog of my work online, first on my personal site, <a href=\"/projects/derek-broox-com/\">derek.broox.com</a>, then at work.broox.com, then at broox.com/work, and now at broox.dev.\n\nThe design and the code changed with each version, but most of the content did not. Many of the project write-ups and thumbnails on this site were first written for the 2006 version. Each rebuild was a chance to practice what I was learning at the time, from table layouts to a database-backed PHP application to a statically generated Nuxt site.",
+        "description": "This portfolio. How meta. I've kept a catalog of my work online since 2001, first on my personal site, <a href=\"/projects/derek-broox-com/\">derek.broox.com</a>, then at work.broox.com, then at broox.com/work, and now at broox.dev.\n\nThe design and the code changed with each version, but most of the content did not. Each rebuild was a chance to practice what I was learning at the time while keeping the content up-to-date.",
         "featured": 0,
         "updatedAt": "2026-12-06",
         "url": "https://broox.dev",
