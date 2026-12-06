@@ -27,9 +27,16 @@ describe('portfolio data', () => {
   })
 
   it('filters projects', () => {
-    expect(getFeaturedProjects().every(project => project.featured)).toBe(true)
-    expect(getProjectsTagged('typescript').every(project => project.tags.includes('typescript'))).toBe(true)
-    const [job] = getJobs()
-    expect(getProjectsForJob(job!.slug).every(project => project.job === job!.slug)).toBe(true)
+    const featured = getFeaturedProjects()
+    const tagged = getProjectsTagged('typescript')
+    const job = getJobs().find(job => getProjectsForJob(job.slug).length)!
+    const forJob = getProjectsForJob(job.slug)
+
+    expect(featured.length).toBeGreaterThan(0)
+    expect(featured.every(project => project.featured)).toBe(true)
+    expect(tagged.length).toBeGreaterThan(0)
+    expect(tagged.every(project => project.tags.includes('typescript'))).toBe(true)
+    expect(forJob.length).toBeGreaterThan(0)
+    expect(forJob.every(project => project.job === job.slug)).toBe(true)
   })
 })
