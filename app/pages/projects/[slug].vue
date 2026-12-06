@@ -1,6 +1,9 @@
 <template>
   <div>
-    <Project :project="project" v-if="project"/>
+    <ProjectCard
+      v-if="project"
+      :project="project"
+    />
   </div>
 </template>
 
@@ -17,6 +20,6 @@ const image = getProjectImage(project, project.versions.at(-1))
 usePageMeta({
   title: `${project.title} by Derek Brooks`,
   description: project.description,
-  image: image && `${useSiteConfig().url}${image}`
+  image: image && `${useSiteConfig().url}${image}`,
 })
 </script>

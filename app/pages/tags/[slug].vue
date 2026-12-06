@@ -1,12 +1,22 @@
 <template>
   <div>
-    <header class="title" v-if="tag">
+    <header
+      v-if="tag"
+      class="title"
+    >
       <h1>{{ tag.name }}</h1>
-      <p v-if="tag.description" v-html="tag.description"></p>
+      <p
+        v-if="tag.description"
+        v-html="tag.description"
+      />
       <p>Here {{ be }} <strong>{{ projectCount }}</strong> that I've worked on tagged <strong>{{ tag.name }}</strong>.</p>
     </header>
     <div>
-      <Project v-for="project in projects" :project="project" :key="project.slug" />
+      <ProjectCard
+        v-for="project in projects"
+        :key="project.slug"
+        :project="project"
+      />
     </div>
   </div>
 </template>
@@ -26,7 +36,7 @@ const projectCount = `${projects.length} project${projects.length === 1 ? '' : '
 
 usePageMeta({
   title: `${tag.name} by Derek Brooks`,
-  description: tag.description
+  description: tag.description,
 })
 </script>
 

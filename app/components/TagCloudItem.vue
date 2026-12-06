@@ -1,6 +1,9 @@
 <template>
   <li :style="style">
-    <NuxtLink :to="url" :title="title">{{ tag.name }}</NuxtLink>
+    <NuxtLink
+      :to="url"
+      :title="title"
+    >{{ tag.name }}</NuxtLink>
   </li>
 </template>
 

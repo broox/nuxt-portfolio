@@ -8,14 +8,22 @@
     <section class="tag-section featured-section">
       <h2>Current Focus</h2>
       <ul class="tags featured-tags">
-        <Tag v-for="tag in featuredTags" :key="tag.slug" :tag="tag"></Tag>
+        <TagCloudItem
+          v-for="tag in featuredTags"
+          :key="tag.slug"
+          :tag="tag"
+        />
       </ul>
     </section>
 
     <section class="tag-section all-tags-section">
       <h2>Other Experience</h2>
       <ul class="tags all-tags">
-        <Tag v-for="tag in otherTags" :key="tag.slug" :tag="tag"></Tag>
+        <TagCloudItem
+          v-for="tag in otherTags"
+          :key="tag.slug"
+          :tag="tag"
+        />
       </ul>
     </section>
   </div>
@@ -41,8 +49,8 @@ const featuredTags = tagsWithMetadata.filter(tag => tag.featured)
 const otherTags = tagsWithMetadata.filter(tag => !tag.featured)
 
 usePageMeta({
-  title: "Derek Brooks's Portfolio Tags",
-  description: "Skills, tools, and technologies that I've used over the years."
+  title: 'Derek Brooks\'s Portfolio Tags',
+  description: 'Skills, tools, and technologies that I\'ve used over the years.',
 })
 </script>
 

@@ -1,6 +1,15 @@
 <template>
-  <dialog ref="element" @click="close" @cancel.prevent="close">
-    <img v-if="image" :src="image.src" :alt="image.alt" :style="{ viewTransitionName: 'lightbox' }">
+  <dialog
+    ref="element"
+    @click="close"
+    @cancel.prevent="close"
+  >
+    <img
+      v-if="image"
+      :src="image.src"
+      :alt="image.alt"
+      :style="{ viewTransitionName: 'lightbox' }"
+    >
   </dialog>
 </template>
 
