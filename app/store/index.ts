@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia'
 
-import jobs from '~/data/jobs.json'
-import projects from '~/data/projects.json'
-import tags from '~/data/tags.json'
+import jobs from '~~/data/jobs.json'
+import projects from '~~/data/projects.json'
+import tags from '~~/data/tags.json'
 
 const descendingProjects = projects.reverse()
 
