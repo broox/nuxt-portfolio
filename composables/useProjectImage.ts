@@ -1,5 +1,4 @@
-const imageManifest = import.meta.glob('/public/images/*.png')
-const thumbManifest = import.meta.glob('/public/images/thumb/*.gif')
+import { images, thumbnails } from '#build/image-manifest'
 
 /**
  * Composable for resolving project image paths
@@ -15,8 +14,7 @@ export const useProjectImage = (project: Project, version?: ProjectVersion | nul
     const path = version
       ? `${project.slug}-${version.version}.png`
       : `${project.slug}.png`
-    const fullPath = `/public/images/${path}`
-    return fullPath in imageManifest ? `/images/${path}` : undefined
+    return images.has(path) ? `/images/${path}` : undefined
   })
 
   const imgURL = computed(() => {
@@ -27,8 +25,7 @@ export const useProjectImage = (project: Project, version?: ProjectVersion | nul
     const path = version
       ? `${project.slug}-${version.version}.gif`
       : `${project.slug}.gif`
-    const fullPath = `/public/images/thumb/${path}`
-    return fullPath in thumbManifest ? `/images/thumb/${path}` : undefined
+    return thumbnails.has(path) ? `/images/thumb/${path}` : undefined
   })
 
   const thumbnailURL = computed(() => {
