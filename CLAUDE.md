@@ -6,7 +6,10 @@ Derek Brooks's portfolio (https://broox.dev): a Nuxt app generated as a static s
 
 ## Commands
 
-Use `pnpm` only (version pinned by `packageManager` in `package.json`). Node version is in `.nvmrc`; run `nvm use` first.
+Use `pnpm` only. Node is pinned in `.nvmrc` (run `nvm use` first), and the Node and pnpm majors are enforced by `engines` in `package.json`.
+
+- **Don't add a `packageManager` field.** With it, pnpm 12 writes a two-document `pnpm-lock.yaml` that GitHub's dependency graph can't read, which silently turns off Dependabot security alerts. CI installs pnpm 12 via `pnpm/action-setup` (`version: 12`).
+- **Dependency build scripts are allow-listed** in `pnpm-workspace.yaml` (`allowBuilds`). If a new dependency fails with `ERR_PNPM_IGNORED_BUILDS`, approve it deliberately with `pnpm approve-builds <pkg>`.
 
 ```bash
 pnpm install
@@ -44,6 +47,7 @@ Before considering a change done, run `pnpm typecheck && pnpm generate && pnpm v
 
 ## Deployment
 
-- `.github/workflows/pages.yml` deploys on every push to `main`. It reuses `build-and-validate.yml`, which runs typecheck, generate and validate.
+- `.github/workflows/pages.yml` deploys on every push to `main` (or a manual run) using GitHub's official Pages actions (`upload-pages-artifact` → `deploy-pages`). It reuses `build-and-validate.yml`, which runs typecheck, generate and validate.
 - PRs run the same checks via `ci.yml`.
-- `public/CNAME` sets the custom domain, so don't remove it.
+- The repo's Pages source is "GitHub Actions"; there is no `gh-pages` branch deploy. The custom domain (`broox.dev`) is set in the repo's Pages settings. `public/CNAME` is kept as a record of it but is not what configures the domain.
+- Dependabot (`.github/dependabot.yml`) opens weekly grouped PRs for npm packages and GitHub Actions.
