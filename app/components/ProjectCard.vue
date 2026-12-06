@@ -40,7 +40,7 @@
         {{ previousVersionCount }} <span />
       </h3>
       <div class="versions">
-        <PreviousVersion
+        <ProjectVersion
           v-for="version in previousVersions"
           :key="version.version"
           :version="version"
