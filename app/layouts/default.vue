@@ -49,28 +49,27 @@ useSeoMeta({ ogImage: `${siteURL}/images/derek-brooks.jpeg` })
 
 <style scoped>
 header {
-  position: sticky;
-  background-color: #000;
-  margin: 0;
-  color: #fff;
+  background-color: var(--color-header-background);
+  color: var(--color-header-text);
   left: 0;
+  margin: 0;
+  position: sticky;
   right: 0;
   top: 0;
   z-index: 100;
-}
 
-header div {
-  padding: 1rem;
-}
+  div {
+    padding: 1rem;
+  }
 
-header nav a {
-  color: #DDD;
-  /* color: rgb(192, 211, 251); */
-}
+  nav a {
+    color: var(--color-header-link);
 
-header nav a.router-link-exact-active {
-  color: white;
-  font-weight: bold;
+    &.router-link-exact-active {
+      color: var(--color-header-text);
+      font-weight: bold;
+    }
+  }
 }
 
 h1 {
@@ -89,8 +88,8 @@ ul li {
   display: block;
   justify-content: flex-start;
   list-style: none;
-  white-space: pre-wrap;
   margin: 0 1rem 0 0;
+  white-space: pre-wrap;
 }
 
 div.content {
@@ -99,15 +98,15 @@ div.content {
 }
 
 footer {
-  color: #AAA;
+  color: var(--color-faint);
   padding: 0 1rem;
   text-align: center;
-}
 
-footer div {
-  border-top: 1px solid #DDD;
-  margin: 2rem 0;
-  padding-top: 2rem;
+  div {
+    border-top: 1px solid var(--color-border);
+    margin: 2rem 0;
+    padding-top: 2rem;
+  }
 }
 
 @media (min-width: 1024px) {

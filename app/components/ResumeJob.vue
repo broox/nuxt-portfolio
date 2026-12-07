@@ -37,34 +37,29 @@ const projects = computed(() => getProjectsForJob(props.job.slug).reverse())
 
 <style scoped>
 article {
+  break-inside: avoid;
   margin: 1rem 0;
+
+  header {
+    margin: 0 0 1rem;
+  }
+
+  h3, h4 {
+    font-size: 1em;
+    font-weight: normal;
+  }
+
+  ul {
+    margin-left: 2rem;
+  }
+
+  li {
+    list-style-type: square;
+    margin: 0.5em 0;
+  }
 }
 
-article header {
-  margin: 0 0 1rem;
-}
-
-article h3 {
-  font-size: 1em;
-  font-weight: 400;
-}
-
-article h4 {
-  /* todo: lighter gray? */
-  font-size: 1em;
-  font-weight: normal;
-}
-
-article ul {
-  margin-left: 2rem;
-}
-
-article li {
-  list-style-type: square;
-  margin: 0.5em 0;
-}
-
-li.projects span:not(:last-child):after {
+li.projects span:not(:last-child)::after {
   content: ', ';
 }
 </style>

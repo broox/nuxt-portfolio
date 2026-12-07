@@ -27,13 +27,13 @@ h4 {
   font-weight: 500;
   margin: 1em 0;
   position: relative;
-}
 
-h4 span {
-  color: #777;
-  font-weight: normal;
-  position: absolute;
-  right: 0;
+  span {
+    color: var(--color-subtle);
+    font-weight: normal;
+    position: absolute;
+    right: 0;
+  }
 }
 
 div {

@@ -38,46 +38,48 @@ usePageMeta({
 </script>
 
 <style scoped>
-  .alias {
-    color: #777;
-    font-size: 0.5em;
-    font-weight: 500;
-    margin-left: 0.25em;
-    vertical-align: baseline;
-  }
+.alias {
+  color: var(--color-subtle);
+  font-size: 0.5em;
+  font-weight: 500;
+  margin-left: 0.25em;
+  vertical-align: baseline;
+}
 
-  img {
-    border-radius: 0.5em;
-  }
+img {
+  border-radius: 0.5em;
 
-  img.large {
+  &.large {
     display: none;
   }
 
-  img.mobile {
+  &.mobile {
     display: block;
     margin: 1em auto;
     max-height: 100%;
     max-width: 100%;
   }
+}
 
-  @media (min-width: 768px) {
-    header::after {
-      content: "";
-      clear: both;
-      display: table;
-    }
-    img.large {
-      display: block;
-      width: 242px;
-      height: 320px;
-      margin-left: 1em;
-      max-height: 100%;
-      max-width: 100%;
-      float: right;
-    }
-    img.mobile {
-      display: none;
-    }
+@media (min-width: 768px) {
+  header::after {
+    clear: both;
+    content: "";
+    display: table;
   }
+
+  img.large {
+    display: block;
+    float: right;
+    height: 320px;
+    margin-left: 1em;
+    max-height: 100%;
+    max-width: 100%;
+    width: 242px;
+  }
+
+  img.mobile {
+    display: none;
+  }
+}
 </style>

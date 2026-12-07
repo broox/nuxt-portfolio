@@ -71,21 +71,31 @@ usePageMeta({ title: 'Derek Brooks\'s Resume' })
 .contact {
   display: flex;
   justify-content: space-between;
+
+  div {
+    display: inline-block;
+  }
+
+  .info {
+    text-align: right;
+  }
 }
 
-.contact div {
-  display: inline-block;
-}
-.contact .info {
-  text-align: right;
+section {
+  break-inside: avoid;
+
+  > h2 {
+    border-bottom: 1px solid var(--color-rule);
+    break-after: avoid;
+    color: var(--color-subtle);
+    font-size: 1.5em;
+    margin: 1em 0 0.5em;
+    padding-bottom: 0.5em;
+  }
 }
 
-section > h2 {
-  color: #777;
-  border-bottom: 1px solid;
-  padding-bottom: 0.5em;
-  font-size: 1.5em;
-  margin: 1em 0 0.5em;
+.experience {
+  break-inside: auto;
 }
 
 dl {
@@ -100,7 +110,7 @@ dt {
 }
 
 footer {
-  color: #AAA;
+  color: var(--color-faint);
   font-style: italic;
   margin: 3em 0 0;
   text-align: center;
