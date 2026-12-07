@@ -1,19 +1,21 @@
 :root {
-  --color-background: #fff;
-  --color-text: #000;
-  --color-text-secondary: #222;
-  --color-text-tertiary: #444;
-  --color-muted: #666;
-  --color-subtle: #777;
-  --color-faint: #aaa;
-  --color-border: #ddd;
-  --color-rule: #666;
-  --color-rule-strong: #000;
-  --color-header-background: #000;
+  color-scheme: light dark;
+
+  --color-background: light-dark(#fff, #18181b);
+  --color-text: light-dark(#000, #e4e4e7);
+  --color-text-secondary: light-dark(#222, #d4d4d8);
+  --color-text-tertiary: light-dark(#444, #a1a1aa);
+  --color-muted: light-dark(#666, #a1a1aa);
+  --color-subtle: light-dark(#777, #a1a1aa);
+  --color-faint: light-dark(#aaa, #a1a1aa);
+  --color-border: light-dark(#ddd, #3f3f46);
+  --color-rule: light-dark(#666, var(--color-border));
+  --color-rule-strong: light-dark(#000, var(--color-border));
+  --color-header-background: light-dark(#000, #09090b);
   --color-header-text: #fff;
-  --color-header-link: #ddd;
+  --color-header-link: light-dark(#ddd, #d4d4d8);
   --color-accent: rgb(37 99 235);
-  --color-link: var(--color-accent);
+  --color-link: light-dark(var(--color-accent), rgb(96 165 250));
 }
 
 * {
@@ -69,6 +71,10 @@ strong {
 }
 
 @media print {
+  :root {
+    color-scheme: light;
+  }
+
   a {
     color: var(--color-muted);
   }
