@@ -35,7 +35,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgb(0 0 0 / 80%);
+  background: var(--color-backdrop);
 }
 
 img {
