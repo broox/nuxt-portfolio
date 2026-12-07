@@ -85,7 +85,7 @@ section {
   break-inside: avoid;
 
   > h2 {
-    border-bottom: 1px solid;
+    border-bottom: 1px solid var(--color-rule);
     color: var(--color-subtle);
     font-size: 1.5em;
     margin: 1em 0 0.5em;

@@ -122,7 +122,7 @@ const releaseHeight = (event: TransitionEvent) => {
 <style scoped>
 header {
   align-items: baseline;
-  border-bottom: 1px solid var(--color-muted);
+  border-bottom: 1px solid var(--color-rule);
   display: flex;
   justify-content: space-between;
   margin: 1.5em 0 0.5em;

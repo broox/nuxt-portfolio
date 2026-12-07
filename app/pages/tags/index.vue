@@ -60,7 +60,7 @@ usePageMeta({
   margin: 3rem 0 4rem;
 
   h2 {
-    border-bottom: 1px solid var(--color-muted);
+    border-bottom: 1px solid var(--color-rule);
     font-size: 1.5rem;
     font-weight: 600;
     margin: 0;

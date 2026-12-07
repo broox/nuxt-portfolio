@@ -49,8 +49,8 @@ useSeoMeta({ ogImage: `${siteURL}/images/derek-brooks.jpeg` })
 
 <style scoped>
 header {
-  background-color: #000;
-  color: #fff;
+  background-color: var(--color-header-background);
+  color: var(--color-header-text);
   left: 0;
   margin: 0;
   position: sticky;
@@ -63,10 +63,10 @@ header {
   }
 
   nav a {
-    color: #ddd;
+    color: var(--color-header-link);
 
     &.router-link-exact-active {
-      color: #fff;
+      color: var(--color-header-text);
       font-weight: bold;
     }
   }
