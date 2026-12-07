@@ -32,7 +32,7 @@ a {
   &:hover {
     background-color: var(--color-accent);
     border-radius: 0.25em;
-    color: #fff;
+    color: var(--color-accent-text);
   }
 }
 </style>
