@@ -32,7 +32,7 @@ pnpm preview    # serve .output/public
 
 - **App code is in `app/`.** `~` resolves to `app/`; use `~~` for the project root (for example `~~/data/projects.json`).
 - **Content is JSON, not a CMS.** All portfolio content lives in `data/projects.json`, `data/jobs.json`, and `data/tags.json`. Their types are in `shared/types/portfolio.ts` (auto-imported). `app/utils/portfolio.ts` checks the JSON against them with `satisfies`, so a data/type mismatch fails `pnpm typecheck`.
-- **`app/utils/portfolio.ts` serves the data** through auto-imported functions (`getProjects()`, `getProject(slug)`, `getTag(slug)`, …). It reverses `projects.json`, so **append new projects to the END of the array** and they display first. The data is read-only; derive values instead of changing it.
+- **`app/utils/portfolio.ts` serves the data** through auto-imported functions (`getProjects()`, `getProject(slug)`, `getTag(slug)`, …). It reverses `projects.json`, so the site shows the last entry first. **Keep `projects.json` in ascending `updatedAt` order:** put a new project after the last project with an earlier or equal `updatedAt`. This is not always the end of the array. The data is read-only; derive values instead of changing it.
 - **Projects and tags are linked by slug.** `project.tags` holds tag slugs, and `project.job` holds a job slug (or `null`). A tag slug that doesn't exist in `tags.json` is silently dropped from the page, but `pnpm test` fails on unknown tag or job slugs.
 - **Descriptions are HTML strings** rendered with `v-html`. Keep markup valid, because `pnpm validate` will fail on broken HTML.
 - **Pages:** `/`, `/projects/`, `/projects/[slug]/`, `/tags/`, `/tags/[slug]/`, `/resume/`.
