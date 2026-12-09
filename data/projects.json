@@ -1849,6 +1849,7 @@
         "url": "https://broox.dev",
         "job": null,
         "tags": [
+            "ai",
             "css",
             "html",
             "javascript",
@@ -1899,5 +1900,22 @@
                 "createdAt": "2026-12-06"
             }
         ]
+    },
+    {
+        "slug": "floor-planner",
+        "title": "Floor Planner",
+        "description": "I was designing a floor plan for my dream garage, but found SketchUp and other floor planning apps too tedious and cumbersome... so I built my own with Claude.\n\nFloor Planner is a static site that draws floor plans from YAML files. Each plan is defined on a grid, like drawing on graph paper, but walls, doors, and furniture are still easy to move and change. Each plan shows structural, mechanical, electrical, and plumbing layers with schedules, and prints as a letter-size plan set, which also allows me to share them with contractors. I also made the plans versioned so I could compare layouts side by side as the designs and requirements changed.\n\nAfter I had a floor plan that I liked, I added a 3D view built with Three.js, which has first-person-shooter navigation. You walk the space with WASD and the mouse (or twin thumbsticks on a phone). Walking through the model gave me a real feel for the space before anything was built. The 3D model also exports to glTF for Blender.\n\nZero code written. 100% vibes.",
+        "featured": 0,
+        "updatedAt": "2026-10-02",
+        "url": "https://broox.github.io/floor-planner/",
+        "job": null,
+        "tags": [
+            "ai",
+            "css",
+            "html",
+            "javascript",
+            "typescript"
+        ],
+        "versions": []
     }
 ]
