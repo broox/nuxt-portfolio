@@ -1858,6 +1858,24 @@
         "versions": []
     },
     {
+        "slug": "power-color-swatch",
+        "title": "Power Color Swatch",
+        "description": "After a House of Colour session, I was given a booklet of fabric swatches with my best colors. There was no way I was carrying that booklet around, and the company doesn't publish a digital version, so I made my own.\n\nThe colors in their online color wheel and in simple phone photos were noticeably off, so I over-engineered it. I photographed every swatch in RAW with a ColorChecker card in each frame, and shot a blank sheet in the same spot to measure uneven light. Then I had AI build a Python tool that finds the ColorChecker, corrects the photo's colors against the card's known values, cancels the light fall-off, and samples each swatch to generate sRGB and Display P3 color codes.\n\nThe site shows full-width color bars sorted by rating, with notes from the session. Tap a color to fill the whole screen, so I can hold my phone up next to a shirt in a store. A \"white check\" helps catch Night Shift or True Tone tinting the screen.",
+        "featured": 0,
+        "updatedAt": "2026-11-14",
+        "url": "https://broox.com/colors/",
+        "job": null,
+        "tags": [
+            "ai",
+            "css",
+            "html",
+            "image-processing",
+            "javascript",
+            "python"
+        ],
+        "versions": []
+    },
+    {
         "slug": "broox-dev",
         "title": "broox.dev",
         "description": "This portfolio. How meta. I've kept a catalog of my work online since 2001, first on my personal site, <a href=\"/projects/derek-broox-com/\">derek.broox.com</a>, then at work.broox.com, then at broox.com/work, and now at broox.dev.\n\nThe design and the code changed with each version, but most of the content did not. Each rebuild was a chance to practice what I was learning at the time while keeping the content up to date.",
