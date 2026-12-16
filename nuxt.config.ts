@@ -23,7 +23,6 @@ export default defineNuxtConfig({
         { name: 'twitter:card', content: 'summary' },
         { name: 'twitter:creator', content: '@broox' },
         { name: 'twitter:site', content: '@broox' },
-        { name: 'theme-color', content: '#ffffff' },
       ],
       link: [
         { rel: 'icon', href: '/favicon.ico' },
