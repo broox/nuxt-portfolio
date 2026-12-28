@@ -46,8 +46,8 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.11)(happy-dom@21.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       vnu-jar:
-        specifier: ^26.12.9
-        version: 26.12.9
+        specifier: ^26.12.22
+        version: 26.12.22
       vue-tsc:
         specifier: ^3.4.1
         version: 3.4.1(typescript@6.0.3)
@@ -4491,8 +4491,8 @@ packages:
       jsdom:
         optional: true
 
-  vnu-jar@26.12.9:
-    resolution: {integrity: sha512-BjuzI1OVT0fJoHRl5isnb1ZujeRuZNUnmLvLBpyL0AiTkEgPOiikm0I3pKrR1xdgbWYJxuZTrrDpBbX4EqffeQ==}
+  vnu-jar@26.12.22:
+    resolution: {integrity: sha512-2wQDd2KJux5itvgwh+f1uND8lwLHFhfOgLL8TrXzgKxr4erSnTvJoijp+TyWm2pjcd1zofj4vHaFmjQEcW256Q==}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -9510,7 +9510,7 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vnu-jar@26.12.9: {}
+  vnu-jar@26.12.22: {}
 
   vscode-jsonrpc@10.0.2: {}
 
